@@ -1,0 +1,34 @@
+{
+  "mcpServers": {
+    "cua": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/dist/mcp-server.mjs"
+      ],
+      "timeoutSeconds": 300,
+      "tools": {
+        "desktop_doctor": {
+          "eager": true
+        },
+        "desktop_fast_context": {
+          "eager": true
+        },
+        "list_windows": {
+          "eager": true
+        },
+        "get_window_state": {
+          "eager": true
+        },
+        "run_steps": {
+          "eager": true
+        },
+        "run_script": {
+          "eager": true
+        },
+        "verify_state": {
+          "eager": true
+        }
+      }
+    }
+  }
+}

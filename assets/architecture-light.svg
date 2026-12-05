@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" fill="none">
+  <rect width="960" height="440" rx="18" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />
+  <text x="480" y="36" text-anchor="middle" fill="#0F172A" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="18" font-weight="700">agy-cua-desktop v0.2.0 — 5-Tier Script-First &amp; Dual-Guard Architecture</text>
+
+  <!-- Main Session -->
+  <rect x="28" y="58" width="225" height="350" rx="14" fill="#FFFFFF" stroke="#0284C7" stroke-width="2" />
+  <text x="140" y="88" text-anchor="middle" fill="#0369A1" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="700">Antigravity Main Session</text>
+  <text x="140" y="108" text-anchor="middle" fill="#475569" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12">0 Screenshots · Cache Intact</text>
+
+  <rect x="46" y="128" width="189" height="72" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5" />
+  <text x="140" y="151" text-anchor="middle" fill="#1E3A8A" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="700">Tier 0: File / CLI (&lt;20ms)</text>
+  <text x="140" y="170" text-anchor="middle" fill="#334155" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11">read_file · SQLite · OpenXML</text>
+  <text x="140" y="187" text-anchor="middle" fill="#64748B" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5">Skip GUI whenever direct I/O works</text>
+
+  <rect x="46" y="216" width="189" height="84" rx="10" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.5" />
+  <text x="140" y="239" text-anchor="middle" fill="#065F46" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="700">Tier 1: desktop_fast_context</text>
+  <text x="140" y="258" text-anchor="middle" fill="#334155" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11">Explorer Paths &amp; Selected Items</text>
+  <text x="140" y="275" text-anchor="middle" fill="#334155" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11">Active Office COM · Safe Clipboard</text>
+  <text x="140" y="291" text-anchor="middle" fill="#047857" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5">0 Screenshots · &lt;150ms COM</text>
+
+  <rect x="46" y="316" width="189" height="74" rx="10" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5" />
+  <text x="140" y="340" text-anchor="middle" fill="#0F172A" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="700">cua-operator Subagent</text>
+  <text x="140" y="359" text-anchor="middle" fill="#334155" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11">model: flash · Text-only Return</text>
+  <text x="140" y="376" text-anchor="middle" fill="#B45309" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5" font-weight="600">commandExecutionPolicy: off</text>
+
+  <!-- Arrow Main -> Guard -->
+  <path d="M253 233H290" stroke="#0284C7" stroke-width="2.5" />
+  <polygon points="290,227 302,233 290,239" fill="#0284C7" />
+
+  <!-- Dual Guardrails -->
+  <rect x="304" y="58" width="332" height="350" rx="14" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2" />
+  <text x="470" y="88" text-anchor="middle" fill="#5B21B6" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="700">Turbo-Ready Dual Safety Layer</text>
+  <text x="470" y="108" text-anchor="middle" fill="#475569" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12">Zero Manual UI Rules Required</text>
+
+  <rect x="322" y="128" width="296" height="82" rx="10" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.5" />
+  <text x="470" y="151" text-anchor="middle" fill="#5B21B6" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="700">1. PreToolUse Hook (pre-tool-guard.mjs)</text>
+  <text x="470" y="170" text-anchor="middle" fill="#334155" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11">kill_app / Pay / Transfer / Permanent Delete</text>
+  <text x="470" y="188" text-anchor="middle" fill="#6D28D9" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11" font-weight="600">-&gt; force_ask Native Confirmation Card</text>
+
+  <rect x="322" y="224" width="296" height="94" rx="10" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.5" />
+  <text x="470" y="247" text-anchor="middle" fill="#991B1B" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="700">2. Curated MCP Bridge (policy.ts)</text>
+  <text x="470" y="266" text-anchor="middle" fill="#334155" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11">• Self-Target Block: Antigravity / cua-driver</text>
+  <text x="470" y="283" text-anchor="middle" fill="#334155" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11">• Vault/UAC Deny + [REDACTED_PASSWORD]</text>
+  <text x="470" y="300" text-anchor="middle" fill="#334155" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11">• 120ms Cursor-Collision Guard + audit.jsonl</text>
+
+  <rect x="322" y="332" width="296" height="58" rx="10" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.5" />
+  <text x="470" y="355" text-anchor="middle" fill="#92400E" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="700">Compact 2-Tier Schema + UTF-8 Cap</text>
+  <text x="470" y="374" text-anchor="middle" fill="#78350F" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11">7 Eager (&lt;330 chars) + 45 Lazy · 28 KB Cap</text>
+
+  <!-- Arrow Guard -> Cua Driver -->
+  <path d="M636 233H674" stroke="#7C3AED" stroke-width="2.5" />
+  <polygon points="674,227 686,233 674,239" fill="#7C3AED" />
+
+  <!-- Cua Driver Tiers 2-4 -->
+  <rect x="688" y="58" width="244" height="350" rx="14" fill="#FFFFFF" stroke="#0F766E" stroke-width="2" />
+  <text x="810" y="88" text-anchor="middle" fill="#0F766E" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="700">Cua Driver Daemon</text>
+  <text x="810" y="108" text-anchor="middle" fill="#475569" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12">Auto-Socket Pipe + Hot Recovery</text>
+
+  <rect x="706" y="128" width="208" height="72" rx="10" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.5" />
+  <text x="810" y="151" text-anchor="middle" fill="#115E59" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="700">Tier 2: Headless Batch</text>
+  <text x="810" y="170" text-anchor="middle" fill="#334155" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11">run_script (app.query)</text>
+  <text x="810" y="187" text-anchor="middle" fill="#334155" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11">run_steps (role/name + observe)</text>
+
+  <rect x="706" y="216" width="208" height="74" rx="10" fill="#F0F9FF" stroke="#7DD3FC" stroke-width="1.5" />
+  <text x="810" y="239" text-anchor="middle" fill="#075985" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="700">Tier 3: UIA Diff Tree</text>
+  <text x="810" y="258" text-anchor="middle" fill="#334155" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11">include_screenshot: false</text>
+  <text x="810" y="275" text-anchor="middle" fill="#334155" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11">since: "latest" · query filter</text>
+
+  <rect x="706" y="306" width="208" height="84" rx="10" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.5" />
+  <text x="810" y="329" text-anchor="middle" fill="#9A3412" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="700">Tier 4: Visual + Browser</text>
+  <text x="810" y="348" text-anchor="middle" fill="#334155" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11">zoom · foreground_fallback</text>
+  <text x="810" y="365" text-anchor="middle" fill="#334155" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11">Lazy CDP browser_* +</text>
+  <text x="810" y="381" text-anchor="middle" fill="#B91C1C" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11" font-weight="600">desktop_panic_stop</text>
+</svg>

@@ -1,0 +1,70 @@
+# Optional Cua Driver native policy example (pass via CUA_DRIVER_POLICY_FILE)
+# Note: agy-cua-desktop's MCP bridge already enforces background-only delivery by default.
+# Pair with CUA_DRIVER_POLICY_FILE if you also invoke `cua-driver call` directly from terminal.
+
+allow:
+  tools:
+    - start_session
+    - end_session
+    - get_session
+    - list_sessions
+    - list_apps
+    - list_windows
+    - get_window_state
+    - verify_state
+    - zoom
+    - press_key
+    - wait
+    - run_steps
+    - run_script
+  rules:
+    - tool: click
+      constraints:
+        delivery_mode:
+          optional: true
+          allowed: [background]
+        scope:
+          optional: true
+          allowed: [window]
+    - tool: double_click
+      constraints:
+        delivery_mode:
+          optional: true
+          allowed: [background]
+        scope:
+          optional: true
+          allowed: [window]
+    - tool: right_click
+      constraints:
+        delivery_mode:
+          optional: true
+          allowed: [background]
+        scope:
+          optional: true
+          allowed: [window]
+    - tool: type_text
+      constraints:
+        delivery_mode:
+          optional: true
+          allowed: [background]
+        text:
+          max_length: 2000
+    - tool: set_value
+      constraints:
+        value:
+          max_length: 4000
+    - tool: scroll
+      constraints:
+        delivery_mode:
+          optional: true
+          allowed: [background]
+        amount:
+          min: -30
+          max: 30
+
+deny:
+  tools:
+    - shell_execute
+    - bring_to_front
+    - install_extension
+    - set_config

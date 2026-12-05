@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" fill="none">
+  <rect width="960" height="440" rx="18" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />
+  <text x="480" y="36" text-anchor="middle" fill="#0F172A" font-family="PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="18" font-weight="700">agy-cua-desktop v0.2.0 — 5 级脚本优先快车道与双层风控架构</text>
+
+  <!-- Main Session -->
+  <rect x="28" y="58" width="225" height="350" rx="14" fill="#FFFFFF" stroke="#0284C7" stroke-width="2" />
+  <text x="140" y="88" text-anchor="middle" fill="#0369A1" font-family="PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="14" font-weight="700">Antigravity 主会话</text>
+  <text x="140" y="108" text-anchor="middle" fill="#475569" font-family="PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="12">0 截图污染 · Prompt Cache 稳固</text>
+
+  <rect x="46" y="128" width="189" height="72" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5" />
+  <text x="140" y="151" text-anchor="middle" fill="#1E3A8A" font-family="PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="12" font-weight="700">Tier 0：直接文件 / CLI (&lt;20ms)</text>
+  <text x="140" y="170" text-anchor="middle" fill="#334155" font-family="PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="11">read_file · SQLite · OpenXML</text>
+  <text x="140" y="187" text-anchor="middle" fill="#64748B" font-family="PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="10.5">能直接读写的任务绝不点界面</text>
+
+  <rect x="46" y="216" width="189" height="84" rx="10" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.5" />
+  <text x="140" y="239" text-anchor="middle" fill="#065F46" font-family="PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="12" font-weight="700">Tier 1：desktop_fast_context</text>
+  <text x="140" y="258" text-anchor="middle" fill="#334155" font-family="PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="11">资源管理器路径与高亮选中文件</text>
+  <text x="140" y="275" text-anchor="middle" fill="#334155" font-family="PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="11">活动 Office 文档 · 剪贴板安全摘要</text>
+  <text x="140" y="291" text-anchor="middle" fill="#047857" font-family="PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="10.5">0 截图 · COM 瞬时内省</text>
+
+  <rect x="46" y="316" width="189" height="74" rx="10" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5" />
+  <text x="140" y="340" text-anchor="middle" fill="#0F172A" font-family="PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="12" font-weight="700">cua-operator 独立子代理</text>
+  <text x="140" y="359" text-anchor="middle" fill="#334155" font-family="PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="11">model: flash · 仅向主会话回纯文本</text>
+  <text x="140" y="376" text-anchor="middle" fill="#B45309" font-family="PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="10.5" font-weight="600">commandExecutionPolicy: off (防RCE)</text>
+
+  <!-- Arrow Main -> Guard -->
+  <path d="M253 233H290" stroke="#0284C7" stroke-width="2.5" />
+  <polygon points="290,227 302,233 290,239" fill="#0284C7" />
+
+  <!-- Dual Guardrails -->
+  <rect x="304" y="58" width="332" height="350" rx="14" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2" />
+  <text x="470" y="88" text-anchor="middle" fill="#5B21B6" font-family="PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="14" font-weight="700">适配 Turbo 的双层自动风控</text>
+  <text x="470" y="108" text-anchor="middle" fill="#475569" font-family="PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="12">无需在设置页手工配置规则</text>
+
+  <rect x="322" y="128" width="296" height="82" rx="10" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.5" />
+  <text x="470" y="151" text-anchor="middle" fill="#5B21B6" font-family="PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="12" font-weight="700">1. PreToolUse 钩子 (pre-tool-guard.mjs)</text>
+  <text x="470" y="170" text-anchor="middle" fill="#334155" font-family="PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="11">kill_app / 支付 / 转账 / 永久删除</text>
+  <text x="470" y="188" text-anchor="middle" fill="#6D28D9" font-family="PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="11" font-weight="600">-&gt; force_ask 弹出原生确认卡</text>
+
+  <rect x="322" y="224" width="296" height="94" rx="10" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.5" />
+  <text x="470" y="247" text-anchor="middle" fill="#991B1B" font-family="PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="12" font-weight="700">2. MCP 桥接护栏 (policy.ts)</text>
+  <text x="470" y="266" text-anchor="middle" fill="#334155" font-family="PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="11">• 自指拦截：禁控 Antigravity / cua-driver</text>
+  <text x="470" y="283" text-anchor="middle" fill="#334155" font-family="PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="11">• 凭据库/UAC 双禁 + 密码字段脱敏</text>
+  <text x="470" y="300" text-anchor="middle" fill="#334155" font-family="PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="11">• 120ms 物理鼠标防撞 + audit.jsonl</text>
+
+  <rect x="322" y="332" width="296" height="58" rx="10" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.5" />
+  <text x="470" y="355" text-anchor="middle" fill="#92400E" font-family="PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="12" font-weight="700">Schema 瘦身 + UTF-8 截断上限</text>
+  <text x="470" y="374" text-anchor="middle" fill="#78350F" font-family="PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="11">7 Eager (&lt;330字) + 45 Lazy · 28 KB 封顶</text>
+
+  <!-- Arrow Guard -> Cua Driver -->
+  <path d="M636 233H674" stroke="#7C3AED" stroke-width="2.5" />
+  <polygon points="674,227 686,233 674,239" fill="#7C3AED" />
+
+  <!-- Cua Driver Tiers 2-4 -->
+  <rect x="688" y="58" width="244" height="350" rx="14" fill="#FFFFFF" stroke="#0F766E" stroke-width="2" />
+  <text x="810" y="88" text-anchor="middle" fill="#0F766E" font-family="PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="14" font-weight="700">Cua Driver 守护进程</text>
+  <text x="810" y="108" text-anchor="middle" fill="#475569" font-family="PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="12">自动发现命名管道 · 崩溃自愈</text>
+
+  <rect x="706" y="128" width="208" height="72" rx="10" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.5" />
+  <text x="810" y="151" text-anchor="middle" fill="#115E59" font-family="PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="12" font-weight="700">Tier 2：无头批处理 (0 截图)</text>
+  <text x="810" y="170" text-anchor="middle" fill="#334155" font-family="PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="11">run_script (app.query 语义查找)</text>
+  <text x="810" y="187" text-anchor="middle" fill="#334155" font-family="PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="11">run_steps (按角色/名称 + observe)</text>
+
+  <rect x="706" y="216" width="208" height="74" rx="10" fill="#F0F9FF" stroke="#7DD3FC" stroke-width="1.5" />
+  <text x="810" y="239" text-anchor="middle" fill="#075985" font-family="PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="12" font-weight="700">Tier 3：UIA 增量树 Diff</text>
+  <text x="810" y="258" text-anchor="middle" fill="#334155" font-family="PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="11">include_screenshot: false</text>
+  <text x="810" y="275" text-anchor="middle" fill="#334155" font-family="PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="11">since: "latest" · query 过滤</text>
+
+  <rect x="706" y="306" width="208" height="84" rx="10" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.5" />
+  <text x="810" y="329" text-anchor="middle" fill="#9A3412" font-family="PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="12" font-weight="700">Tier 4：视觉兜底与本地浏览器</text>
+  <text x="810" y="348" text-anchor="middle" fill="#334155" font-family="PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="11">zoom 放大 · foreground_fallback</text>
+  <text x="810" y="365" text-anchor="middle" fill="#334155" font-family="PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="11">已登录 Chrome/Edge browser_*</text>
+  <text x="810" y="381" text-anchor="middle" fill="#B91C1C" font-family="PingFang SC, Microsoft YaHei, Inter, system-ui, sans-serif" font-size="11" font-weight="600">desktop_panic_stop 一键急停</text>
+</svg>

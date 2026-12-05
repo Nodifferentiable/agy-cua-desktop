@@ -1,0 +1,48 @@
+name: Bug Report
+description: Report a bug in agy-cua-desktop
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: A clear description of the bug and what you expected instead.
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System
+      options:
+        - Windows
+        - macOS
+        - Linux
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Antigravity Surface
+      options:
+        - Antigravity Desktop 2.0
+        - Antigravity IDE
+        - agy CLI
+        - Standalone MCP client
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Doctor Output
+      description: Paste output of `node ~/.gemini/config/plugins/agy-cua-desktop/scripts/install.mjs doctor` (or `npx -y github:Nodifferentiable/agy-cua-desktop doctor`).
+      render: json
+    validations:
+      required: false
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to Reproduce
+      description: Exact tool call, prompt, or CLI command that triggered the issue.
+    validations:
+      required: true

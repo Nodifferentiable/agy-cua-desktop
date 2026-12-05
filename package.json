@@ -1,0 +1,70 @@
+{
+  "name": "agy-cua-desktop",
+  "version": "0.2.0",
+  "description": "Script-first, background-first desktop GUI automation plugin for Google Antigravity powered by Cua Driver",
+  "type": "module",
+  "author": "Nodifferentiable <124804926+Nodifferentiable@users.noreply.github.com>",
+  "homepage": "https://github.com/Nodifferentiable/agy-cua-desktop#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Nodifferentiable/agy-cua-desktop.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Nodifferentiable/agy-cua-desktop/issues"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "bin": {
+    "agy-cua-desktop": "./scripts/install.mjs",
+    "agy-cua-desktop-mcp": "./dist/mcp-server.mjs"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
+  },
+  "files": [
+    "plugin.json",
+    "mcp_config.json",
+    "hooks.json",
+    "rules/AGENTS.md",
+    "agents/*.md",
+    "skills/**/*",
+    "assets/*.svg",
+    "dist/*.mjs",
+    "scripts/install.mjs",
+    "README.md",
+    "README.zh-CN.md",
+    "CHANGELOG.md",
+    "SECURITY.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node scripts/test.mjs",
+    "validate": "agy plugin validate --strict .",
+    "install:plugin": "node scripts/install.mjs install",
+    "update:plugin": "node scripts/install.mjs update",
+    "uninstall:plugin": "node scripts/install.mjs uninstall",
+    "doctor": "node scripts/install.mjs doctor",
+    "install:driver": "node scripts/install.mjs install-driver"
+  },
+  "keywords": [
+    "antigravity",
+    "agy",
+    "cua",
+    "cua-driver",
+    "computer-use",
+    "desktop",
+    "automation",
+    "mcp",
+    "plugin"
+  ],
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.0"
+  }
+}

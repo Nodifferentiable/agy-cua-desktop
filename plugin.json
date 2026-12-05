@@ -1,0 +1,29 @@
+{
+  "name": "agy-cua-desktop",
+  "displayName": "Cua Desktop",
+  "version": "0.2.0",
+  "description": "Script-first, background-first desktop automation for Antigravity Desktop powered by Cua Driver — COM fast-context introspection, compact 2-tier MCP bridge, Turbo PreToolUse guardrails, and subagent isolation.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "检查本机 Cua Driver 状态、Turbo 护栏与权限配置 (desktop_doctor)",
+    "用 desktop_fast_context 瞬时读取当前打开的窗口、资源管理器路径和选中文件",
+    "委派 cua-operator 子代理按脚本优先策略在后台操作本地桌面应用"
+  ],
+  "author": {
+    "name": "Nodifferentiable",
+    "url": "https://github.com/Nodifferentiable"
+  },
+  "homepage": "https://github.com/Nodifferentiable/agy-cua-desktop",
+  "repository": "https://github.com/Nodifferentiable/agy-cua-desktop",
+  "license": "MIT",
+  "keywords": [
+    "cua",
+    "computer-use",
+    "desktop",
+    "gui",
+    "automation",
+    "mcp",
+    "windows",
+    "background"
+  ]
+}
