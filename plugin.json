@@ -17,13 +17,17 @@
   "repository": "https://github.com/Nodifferentiable/agy-cua-desktop",
   "license": "MIT",
   "keywords": [
-    "cua",
     "computer-use",
-    "desktop",
-    "gui",
-    "automation",
+    "gui-agent",
+    "desktop-automation",
+    "browser-automation",
+    "ui-automation",
+    "rpa",
+    "cua",
+    "cua-driver",
     "mcp",
     "windows",
-    "background"
+    "macos",
+    "linux"
   ]
 }

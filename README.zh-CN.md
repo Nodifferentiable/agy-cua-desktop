@@ -8,7 +8,7 @@
 
 # agy-cua-desktop
 
-**面向 Google Antigravity 的「脚本优先、后台优先」桌面自动化插件**
+**「脚本优先、后台不抢鼠标」的新一代 Computer Use 桌面智能体（通用 MCP 服务 + Google Antigravity 插件）**
 
 [![版本](https://img.shields.io/github/v/tag/Nodifferentiable/agy-cua-desktop?label=version&sort=semver&style=flat-square&color=38BDF8&labelColor=0F172A)](CHANGELOG.md)
 [![CI](https://img.shields.io/github/actions/workflow/status/Nodifferentiable/agy-cua-desktop/ci.yml?branch=main&label=CI&style=flat-square&logo=githubactions&logoColor=white&labelColor=0F172A)](https://github.com/Nodifferentiable/agy-cua-desktop/actions/workflows/ci.yml)
@@ -18,23 +18,42 @@
 [![支持平台](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-64748B?style=flat-square&labelColor=0F172A)](#快速开始)
 [![MIT 协议](https://img.shields.io/badge/license-MIT-22C55E?style=flat-square&labelColor=0F172A)](LICENSE)
 
-[English](README.md) · 简体中文 · [快速开始](#快速开始) · [架构原理](#架构原理) · [5 级脚本快车道](#5-级脚本优先工作流) · [工具全景目录](#工具全景目录) · [Turbo 安全模型](#turbo-模式安全模型) · [排障与结构](#目录结构与跨平台排障) · [更新日志](CHANGELOG.md)
+[English](README.md) · 简体中文 · [为什么升级 Computer Use？](#为什么传统-computer-use-不够好用) · [实战场景](#computer-use-典型实战场景) · [快速开始](#快速开始) · [工具目录](#工具全景目录) · [Turbo 安全模型](#turbo-模式安全模型) · [Star 趋势](#支持项目与-star-趋势)
 
 </div>
 
 <br />
 
-**`agy-cua-desktop`** 基于官方开源的 **[Cua Driver](https://cua.ai/docs/cua-driver)**（`0.35.2+`），专为 **Google Antigravity**（Desktop 2.0、CLI `agy` 与 IDE）深度打磨。相比直接裸接 `cua-driver mcp`，它通过**毫秒级零截图 COM 内省（`desktop_fast_context`）**、**2 层精细工具裁剪与 Schema 瘦身**、**`cua-operator` 子代理多模态隔离**以及 **原生 `PreToolUse` 双层风控**，在保持你正常打字不抢焦点的前提下，大幅提升任务速度并消除 `Turbo` 模式下的失控风险。
+**`agy-cua-desktop`** 同时是开箱即用的 **通用 Computer Use MCP Server**（无缝接入 **Claude Code、Cursor、OpenAI Codex CLI、Windsurf、Cline、Gemini CLI** 等任意 MCP 客户端）与 **Google Antigravity**（Desktop 2.0、CLI `agy` 与 IDE）深度增强插件，底层由官方 **[Cua Driver](https://cua.ai/docs/cua-driver)** 驱动。相比“全屏截图 → 模型看图 → 抢鼠标移动点击”的传统 Computer Use 慢循环，它通过**毫秒级零截图 COM 内省（`desktop_fast_context`）**、**后台无头脚本执行**、**`cua-operator` 子代理多模态隔离**以及 **双层 `PreToolUse` 安全风控**，让你在正常打字编程的同时让 AI 在后台安全接管桌面软件与已登录浏览器。
 
 | Eager 工具 Schema 体积 | 主会话截图污染 | 资源管理器 / Office 读取 | `Turbo` 模式风控 |
 | :---: | :---: | :---: | :---: |
 | **7 个 Eager（`158–326` 字符）**<br><sub>彻底修复 `get_window_state` 超 `4096` 字符被丢弃</sub> | **0**<br><sub>图像循环隔离在 `cua-operator` (`flash`)</sub> | **`<150 ms` COM**<br><sub>`desktop_fast_context` 零截图直读</sub> | **零手动配置**<br><sub>`PreToolUse` 强制二次确认 + 自指/凭据双禁</sub> |
 
+## 为什么传统 Computer Use 不够好用？
+
+| 维度 | 传统截屏循环方案（`3–8 秒/步`） | **`agy-cua-desktop`（脚本优先、后台优先）** |
+| :--- | :--- | :--- |
+| **鼠标与焦点** | 抢占你的物理鼠标和活动窗口，运行时人必须停手 | **后台无头 UIA/AX 投递 + `120 ms` 物理鼠标防撞退避**，你继续正常打字 |
+| **速度与 Token** | 每步全屏大图反复刷屏，撑爆上下文并破坏 Prompt Cache | **`<150 ms` `desktop_fast_context` COM 直读**（`0` 截图）+ `run_script`/`run_steps` 单轮批处理 `1..64` 步 |
+| **网页 + 桌面联动** | 独立无痕浏览器丢失企业 SSO/2FA 登录态，且够不到原生客户端 | **直接操作本机已登录 Chrome/Edge 标签页（`browser_*`）**，并打通 Win32 / WPF / WinUI / Electron / macOS / Linux 客户端 |
+| **自主运行风控** | 无过滤点击容易误触密码管理器或付款/永久删除按钮 | **双层强制护栏**：读写硬禁 `1Password` / `Bitwarden` / `KeePass` / UAC 与自指目标，自动脱敏 `[REDACTED_PASSWORD]`，高危点击弹原生确认卡 |
+
+## Computer Use 典型实战场景
+
+- **资源管理器 + Office → 桌面端批量录入**：`<150 ms` 零截图读取你在资源管理器高亮选中的文件或当前打开的 Excel/Word/PPT 文档，在后台自动填报到 ERP、财务系统或桌面表单。
+- **本机已登录浏览器 ↔ 桌面客户端联动**：直接读取已通过企业登录认证的 Chrome/Edge 网页数据并写入桌面客户端，免去反复登录或验证码拦截。
+- **不抢焦点的多步 GUI 批处理**：通过 `run_steps` 或 `run_script` 在单次调用里连续完成几十次点击、填表、菜单切换与快捷键，你无需离开当前代码编辑器。
+- **桌面端应用 E2E 回归测试与视觉 QA**：拉起 Electron、Tauri、WPF、Qt 或 SwiftUI 构建产物，用确定性的 `verify_state` 断言结果，并用 `zoom` 精准抽查 Canvas/WebGL 自绘界面。
+- **高权限安全托管（`Turbo` 友好）**：放心把重复性桌面琐事交给 Agent 处理，底层自动隔离密码库与终端命令诱导（`commandExecutionPolicy: off`）。
+
 ## 快速开始
 
 **环境要求：Node.js >= 20** + 官方 **[Cua Driver](https://cua.ai/docs/cua-driver)**（使用 `--with-driver` 可自动安装并配置后台守护服务）。
 
-### 一行命令安装（推荐）
+### 方式一：Google Antigravity 原生插件（推荐，解锁完整能力）
+
+一次安装即可启用全部特性：2 层工具裁剪 + `cua-operator` 隔离子代理 + `PreToolUse` `Turbo` 确认卡 + 5 级路由规则。
 
 **Windows（PowerShell）：**
 ```powershell
@@ -59,11 +78,33 @@ curl -fsSL https://raw.githubusercontent.com/Nodifferentiable/agy-cua-desktop/ma
 npx -y github:Nodifferentiable/agy-cua-desktop install --with-driver
 ```
 
+### 方式二：通用 Computer Use MCP Server（Claude Code / Cursor / Codex / Windsurf / Cline）
+
+1. 本机安装一次官方 **Cua Driver**（Windows：`irm https://cua.ai/driver/install.ps1 | iex`；macOS/Linux：`/bin/bash -c "$(curl -fsSL https://cua.ai/driver/install.sh)"`）。
+2. 将以下配置加入你的 MCP 客户端即可开箱做 **Computer Use**：
+
+```bash
+# Claude Code 一行接入
+claude mcp add agy-cua-desktop -- npx -y github:Nodifferentiable/agy-cua-desktop mcp
+```
+
+```json
+{
+  "mcpServers": {
+    "agy-cua-desktop": {
+      "command": "npx",
+      "args": ["-y", "github:Nodifferentiable/agy-cua-desktop", "mcp"]
+    }
+  }
+}
+```
+*（运行 `npx -y github:Nodifferentiable/agy-cua-desktop mcp-config` 可直接生成可复制的 JSON 配置片段。）*
+
 > [!TIP]
 > **已在 Antigravity Desktop 开启 `Turbo` 模式？** 你不需要在 **Settings → General → Tool permissions** 手动填写任何规则！插件内置的 `hooks.json`（`PreToolUse`）与 `policy.ts` 会自动放行常规操作，仅在 `kill_app` 或支付/永久删除等高危操作时弹出原生确认卡。
 
 <details>
-<summary>更多安装方式（本地克隆、按项目仓库共享、独立 MCP 客户端、<code>agy</code> CLI、让 Antigravity 自动安装）</summary>
+<summary>更多安装方式（本地克隆、按项目仓库共享、<code>agy</code> CLI、让 Antigravity 自动安装）</summary>
 
 #### 本地克隆安装（全平台通用）
 ```bash
@@ -224,3 +265,15 @@ agy-cua-desktop/
 - 研发协作与发版流程：[CONTRIBUTING.md](CONTRIBUTING.md) · [CHANGELOG.md](CHANGELOG.md)
 - 安全模型与两分钟供应链自查：[SECURITY.md](SECURITY.md)
 - 底层驱动：[Cua Driver 官方文档](https://cua.ai/docs/cua-driver) · 基于 [MIT License](LICENSE) 开源
+
+## 支持项目与 Star 趋势
+
+如果 **`agy-cua-desktop`** 提升了你的 **Computer Use** 桌面自动化体验，欢迎在 GitHub 右上角点一颗 ⭐ **Star** 支持项目持续迭代，并让更多开发者发现它！
+
+<a href="https://www.star-history.com/#Nodifferentiable/agy-cua-desktop&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Nodifferentiable/agy-cua-desktop&type=Date&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=Nodifferentiable/agy-cua-desktop&type=Date" />
+    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=Nodifferentiable/agy-cua-desktop&type=Date" />
+  </picture>
+</a>

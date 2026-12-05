@@ -8,7 +8,7 @@
 
 # agy-cua-desktop
 
-**Script-First, Background-First Desktop Automation Plugin for Google Antigravity**
+**Fast, Background-First Computer Use MCP Server & Google Antigravity Plugin**
 
 [![Version](https://img.shields.io/github/v/tag/Nodifferentiable/agy-cua-desktop?label=version&sort=semver&style=flat-square&color=38BDF8&labelColor=0F172A)](CHANGELOG.md)
 [![CI](https://img.shields.io/github/actions/workflow/status/Nodifferentiable/agy-cua-desktop/ci.yml?branch=main&label=CI&style=flat-square&logo=githubactions&logoColor=white&labelColor=0F172A)](https://github.com/Nodifferentiable/agy-cua-desktop/actions/workflows/ci.yml)
@@ -18,23 +18,42 @@
 [![Platforms](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-64748B?style=flat-square&labelColor=0F172A)](#quick-start)
 [![MIT License](https://img.shields.io/badge/license-MIT-22C55E?style=flat-square&labelColor=0F172A)](LICENSE)
 
-English · [简体中文](README.zh-CN.md) · [Quick Start](#quick-start) · [Architecture](#architecture) · [5-Tier Workflow](#5-tier-script-first-workflow) · [Tool Catalog](#tool-catalog) · [Security Model](#security-model) · [Troubleshooting](#project-layout--platform-troubleshooting) · [Changelog](CHANGELOG.md)
+English · [简体中文](README.zh-CN.md) · [Why Computer Use?](#why-rethink-computer-use) · [Use Cases](#real-world-computer-use-scenarios) · [Quick Start](#quick-start) · [Tool Catalog](#tool-catalog) · [Security Model](#security-model) · [Star History](#star-history)
 
 </div>
 
 <br />
 
-**`agy-cua-desktop`** turns official **[Cua Driver](https://cua.ai/docs/cua-driver)** (`0.35.2+`) into a production-hardened native plugin for **Google Antigravity** (Desktop 2.0, CLI `agy`, and IDE). Instead of flooding your main coding session with 50+ bloated schemas, slow pixel-by-pixel screenshots, and unsafe `Turbo` clicks, it pairs **zero-screenshot COM introspection (`desktop_fast_context`)**, **compact 2-tier MCP curation**, **isolated subagent execution (`cua-operator`)**, and **built-in `PreToolUse` safety guardrails**—preserving 100% of desktop capabilities while letting you keep typing uninterrupted.
+**`agy-cua-desktop`** brings fast, safe **Computer Use** (desktop GUI + logged-in browser automation on **Windows, macOS, and Linux**) to **Google Antigravity**, **Claude Code**, **Cursor**, **OpenAI Codex CLI**, **Windsurf**, **Cline**, and **Gemini CLI** via official **[Cua Driver](https://cua.ai/docs/cua-driver)**. Instead of hijacking your physical mouse and burning tokens on slow full-screen screenshot loops, it pairs **zero-screenshot COM introspection (`desktop_fast_context`)**, **compact 2-tier MCP curation**, **isolated subagent execution (`cua-operator`)**, and **built-in `PreToolUse` safety guardrails**—operating desktop apps in the background while you keep typing uninterrupted.
 
 | Eager Schema Footprint | Main-Session Screenshots | Explorer / Office Lookup | `Turbo`-Mode Guardrails |
 | :---: | :---: | :---: | :---: |
 | **7 Eager (`158–326` chars)**<br><sub>Fixes `get_window_state` 4,096-char drop</sub> | **0**<br><sub>Isolated inside `cua-operator` (`flash`)</sub> | **`<150 ms` COM**<br><sub>Zero UIA walk via `desktop_fast_context`</sub> | **Zero Manual UI Rules**<br><sub>`PreToolUse` `force_ask` + Self/Vault deny</sub> |
 
+## Why Rethink Computer Use?
+
+| Dimension | Traditional Screenshot-Loop Computer Use (`3–8 s/step`) | **`agy-cua-desktop` (Script-First, Background-First)** |
+| :--- | :--- | :--- |
+| **Mouse & Focus** | Hijacks physical cursor & active window — you must stop typing | **Headless background UIA/AX delivery + `120 ms` cursor-collision deferral** so you keep working uninterrupted |
+| **Speed & Token Cost** | Repeated full-screen PNGs bloat context & break prompt cache | **`<150 ms` `desktop_fast_context` COM** (`0` screenshots) + `run_script` / `run_steps` batching `1..64` UI actions in 1 turn |
+| **Web + Native Apps** | Isolated browser profiles lose SSO/2FA logins & miss native GUIs | **Drives tabs inside your already-logged-in Chrome / Edge (`browser_*`)** alongside Win32 / WPF / WinUI / Electron / macOS / Linux apps |
+| **Autonomous Safety** | Unfiltered clicks risk password leaks or accidental checkout/delete | **Dual-layer guardrails**: hard-blocks `1Password` / `Bitwarden` / `KeePass` / UAC & self-targeting, redacts `[REDACTED_PASSWORD]`, prompts confirmation on `kill_app` / payment / delete |
+
+## Real-World Computer Use Scenarios
+
+- **Explorer + Office → Desktop App Pipelines**: Inspect highlighted File Explorer selections & active Excel/Word/PowerPoint documents in `<150 ms` (`0` screenshots) and batch-fill ERP, finance, or legacy desktop forms in the background.
+- **Logged-In Browser ↔ Desktop Bridge**: Pull live data from internal dashboards in your already-authenticated Chrome/Edge tabs and drive native desktop apps without re-login or anti-bot hurdles.
+- **Uninterrupted Multi-Step GUI Batching**: Execute 20–60 clicks, form entries, menu invocations, and hotkeys inside a single `run_steps` or `run_script` call while you keep coding in your editor.
+- **Desktop App E2E Playtesting & Visual QA**: Launch and verify Electron, Tauri, WPF, Qt, or SwiftUI builds using deterministic `verify_state` assertions plus targeted `zoom` grounding for Canvas/WebGL views.
+- **Safe Autonomous ("Turbo") Desktop Assistant**: Delegate repetitive GUI chores confidently with built-in password-vault isolation, self-targeting prevention, and native confirmation gates on irreversible actions.
+
 ## Quick Start
 
 **Requirements:** **Node.js >= 20** + official **[Cua Driver](https://cua.ai/docs/cua-driver)** (`--with-driver` installs it automatically).
 
-### One-Command Install (Recommended)
+### Option A: Google Antigravity Native Plugin (Desktop 2.0, CLI `agy`, IDE)
+
+Unlocks the full bundle: 2-tier MCP server + `cua-operator` isolated subagent + `PreToolUse` `Turbo` confirmation hooks + 5-tier routing rules.
 
 **Windows (PowerShell):**
 ```powershell
@@ -59,11 +78,33 @@ curl -fsSL https://raw.githubusercontent.com/Nodifferentiable/agy-cua-desktop/ma
 npx -y github:Nodifferentiable/agy-cua-desktop install --with-driver
 ```
 
+### Option B: Universal Computer Use MCP Server (Claude Code, Cursor, Codex, Windsurf, Cline)
+
+1. Install **Cua Driver** once (`irm https://cua.ai/driver/install.ps1 | iex` on Windows, or `/bin/bash -c "$(curl -fsSL https://cua.ai/driver/install.sh)"` on macOS/Linux).
+2. Add the stdio MCP server to your client:
+
+```bash
+# Claude Code one-liner
+claude mcp add agy-cua-desktop -- npx -y github:Nodifferentiable/agy-cua-desktop mcp
+```
+
+```json
+{
+  "mcpServers": {
+    "agy-cua-desktop": {
+      "command": "npx",
+      "args": ["-y", "github:Nodifferentiable/agy-cua-desktop", "mcp"]
+    }
+  }
+}
+```
+*(Run `npx -y github:Nodifferentiable/agy-cua-desktop mcp-config` to print copyable JSON snippets.)*
+
 > [!TIP]
 > **Using Antigravity Desktop `Turbo` Mode?** Zero manual setup in **Settings → General → Tool permissions** is needed! Built-in `hooks.json` (`PreToolUse`) + `policy.ts` allow routine desktop work automatically while popping native confirmation prompts on `kill_app` and financial/permanent-delete actions.
 
 <details>
-<summary>More installation options (local clone, per-repo team install, standalone MCP hosts, <code>agy</code> CLI, or ask Antigravity)</summary>
+<summary>More installation options (local clone, per-repo team install, <code>agy</code> CLI, or ask Antigravity)</summary>
 
 #### Local Clone (Any OS)
 ```bash
@@ -221,3 +262,15 @@ agy-cua-desktop/
 - Development & Release Workflow: [CONTRIBUTING.md](CONTRIBUTING.md) · [CHANGELOG.md](CHANGELOG.md)
 - Security Architecture & Independent Audit: [SECURITY.md](SECURITY.md)
 - Powered by Official [Cua Driver](https://cua.ai/docs/cua-driver) · Released under the [MIT License](LICENSE)
+
+## Star History
+
+If **`agy-cua-desktop`** powers up your **Computer Use** workflows, please give it a ⭐ **Star** on GitHub so more developers can discover it!
+
+<a href="https://www.star-history.com/#Nodifferentiable/agy-cua-desktop&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Nodifferentiable/agy-cua-desktop&type=Date&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=Nodifferentiable/agy-cua-desktop&type=Date" />
+    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=Nodifferentiable/agy-cua-desktop&type=Date" />
+  </picture>
+</a>
