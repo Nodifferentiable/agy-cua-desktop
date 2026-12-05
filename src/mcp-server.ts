@@ -604,6 +604,18 @@ function startMcpServer(): void {
       return { jsonrpc: "2.0", id: id ?? null, result: {} };
     }
 
+    if (method === "resources/list") {
+      return { jsonrpc: "2.0", id: id ?? null, result: { resources: [] } };
+    }
+
+    if (method === "resources/templates/list") {
+      return { jsonrpc: "2.0", id: id ?? null, result: { resourceTemplates: [] } };
+    }
+
+    if (method === "prompts/list") {
+      return { jsonrpc: "2.0", id: id ?? null, result: { prompts: [] } };
+    }
+
     if (method === "tools/list") {
       try {
         const policy = loadPolicyConfig();

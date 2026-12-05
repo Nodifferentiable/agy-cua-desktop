@@ -127,19 +127,24 @@ export const DESKTOP_PANIC_STOP_TOOL: McpToolDefinition = {
 export const OFFLINE_FALLBACK_EAGER_TOOLS: McpToolDefinition[] = [
   {
     name: "list_windows",
+    title: "List Desktop Windows",
     description: COMPACT_EAGER_DESCRIPTIONS.list_windows!,
     inputSchema: {
       type: "object",
       properties: {
         pid: { type: "integer", description: "Optional process ID filter." },
         app: { type: "string", description: "Optional app name substring filter." },
-        on_screen_only: { type: "boolean" },
+        on_screen_only: {
+          type: "boolean",
+          description: "When true, return only currently visible on-screen windows.",
+        },
         session: { type: "string", description: "Optional session label." },
       },
     },
   },
   {
     name: "get_window_state",
+    title: "Get Window Accessibility State",
     description: COMPACT_EAGER_DESCRIPTIONS.get_window_state!,
     inputSchema: {
       type: "object",
@@ -154,10 +159,12 @@ export const OFFLINE_FALLBACK_EAGER_TOOLS: McpToolDefinition[] = [
         query: { type: "string", description: "Case-insensitive substring or a|b filter." },
         session: { type: "string", description: "Optional session label." },
       },
+      required: ["pid", "window_id"],
     },
   },
   {
     name: "run_steps",
+    title: "Run Batched Desktop Steps",
     description: COMPACT_EAGER_DESCRIPTIONS.run_steps!,
     inputSchema: {
       type: "object",
@@ -171,7 +178,10 @@ export const OFFLINE_FALLBACK_EAGER_TOOLS: McpToolDefinition[] = [
           type: "object",
           description: "Optional observation after steps complete.",
         },
-        foreground_fallback: { type: "boolean" },
+        foreground_fallback: {
+          type: "boolean",
+          description: "Retry once in foreground mode if target ignores background input.",
+        },
         session: { type: "string", description: "Optional session label." },
       },
       required: ["steps"],
@@ -179,6 +189,7 @@ export const OFFLINE_FALLBACK_EAGER_TOOLS: McpToolDefinition[] = [
   },
   {
     name: "run_script",
+    title: "Run Headless Cua Script",
     description: COMPACT_EAGER_DESCRIPTIONS.run_script!,
     inputSchema: {
       type: "object",
@@ -191,16 +202,25 @@ export const OFFLINE_FALLBACK_EAGER_TOOLS: McpToolDefinition[] = [
   },
   {
     name: "verify_state",
+    title: "Verify Window or Element State",
     description: COMPACT_EAGER_DESCRIPTIONS.verify_state!,
     inputSchema: {
       type: "object",
       properties: {
-        pid: { type: "integer" },
-        window_id: { type: "integer" },
-        expect: { type: "array", items: { type: "object" } },
-        include_screenshot: { type: "boolean" },
-        session: { type: "string" },
+        pid: { type: "integer", description: "Target process ID from list_windows." },
+        window_id: { type: "integer", description: "Target window_id from list_windows." },
+        expect: {
+          type: "array",
+          description: "1..8 window or element predicates combined with logical AND.",
+          items: { type: "object" },
+        },
+        include_screenshot: {
+          type: "boolean",
+          description: "Include final verification screenshot in response.",
+        },
+        session: { type: "string", description: "Optional session label." },
       },
+      required: ["pid", "window_id", "expect"],
     },
   },
 ];

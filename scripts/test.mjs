@@ -357,8 +357,20 @@ test("1. Degraded startup returns 7 core eager tools cleanly when cua-driver is 
     const init = await client.request("initialize", { protocolVersion: "2025-03-26" });
     assert.equal(init.result.protocolVersion, "2025-03-26");
 
+    const ping = await client.request("ping");
+    assert.deepEqual(ping.result, {});
+    const resList = await client.request("resources/list");
+    assert.deepEqual(resList.result, { resources: [] });
+    const tplList = await client.request("resources/templates/list");
+    assert.deepEqual(tplList.result, { resourceTemplates: [] });
+    const promptList = await client.request("prompts/list");
+    assert.deepEqual(promptList.result, { prompts: [] });
+
     const list = await client.request("tools/list");
     const names = list.result.tools.map((t) => t.name);
+    for (const tool of list.result.tools) {
+      assert.ok(tool.title && tool.description, `Missing title/description on ${tool.name}`);
+    }
     assert.deepEqual(names, [
       "desktop_doctor",
       "desktop_fast_context",

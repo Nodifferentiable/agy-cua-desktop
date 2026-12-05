@@ -17,6 +17,7 @@
 [![Runtime Dependencies: 0](https://img.shields.io/badge/runtime%20deps-0-38BDF8?style=flat-square&labelColor=0F172A)](#architecture)
 [![Platforms](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-64748B?style=flat-square&labelColor=0F172A)](#quick-start)
 [![MIT License](https://img.shields.io/badge/license-MIT-22C55E?style=flat-square&labelColor=0F172A)](LICENSE)
+[![Glama MCP Server](https://glama.ai/mcp/servers/Nodifferentiable/agy-cua-desktop/badges/score.svg)](https://glama.ai/mcp/servers/Nodifferentiable/agy-cua-desktop)
 
 English · [简体中文](README.zh-CN.md) · [Why Computer Use?](#why-rethink-computer-use) · [Use Cases](#real-world-computer-use-scenarios) · [Quick Start](#quick-start) · [Tool Catalog](#tool-catalog) · [Security Model](#security-model) · [Star History](#star-history)
 
@@ -29,6 +30,10 @@ English · [简体中文](README.zh-CN.md) · [Why Computer Use?](#why-rethink-c
 | Eager Schema Footprint | Main-Session Screenshots | Explorer / Office Lookup | `Turbo`-Mode Guardrails |
 | :---: | :---: | :---: | :---: |
 | **7 Eager (`158–326` chars)**<br><sub>Fixes `get_window_state` 4,096-char drop</sub> | **0**<br><sub>Isolated inside `cua-operator` (`flash`)</sub> | **`<150 ms` COM**<br><sub>Zero UIA walk via `desktop_fast_context`</sub> | **Zero Manual UI Rules**<br><sub>`PreToolUse` `force_ask` + Self/Vault deny</sub> |
+
+<p align="center">
+  <img src="assets/demo-computer-use.gif" alt="agy-cua-desktop 15s demo: headless background desktop form filling while coding uninterrupted" width="100%" />
+</p>
 
 ## Why Rethink Computer Use?
 
@@ -99,6 +104,8 @@ claude mcp add agy-cua-desktop -- npx -y github:Nodifferentiable/agy-cua-desktop
 }
 ```
 *(Run `npx -y github:Nodifferentiable/agy-cua-desktop mcp-config` to print copyable JSON snippets.)*
+
+> **Glama MCP Directory & Online Inspector:** Browse the live tool schemas, inspect the Tool Definition Quality Score (TDQS), and test tools online via [MCP Inspector](https://glama.ai/mcp/inspector) on the [agy-cua-desktop Glama listing](https://glama.ai/mcp/servers/Nodifferentiable/agy-cua-desktop).
 
 > [!TIP]
 > **Using Antigravity Desktop `Turbo` Mode?** Zero manual setup in **Settings → General → Tool permissions** is needed! Built-in `hooks.json` (`PreToolUse`) + `policy.ts` allow routine desktop work automatically while popping native confirmation prompts on `kill_app` and financial/permanent-delete actions.

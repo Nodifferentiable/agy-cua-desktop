@@ -17,6 +17,7 @@
 [![零运行期依赖](https://img.shields.io/badge/runtime%20deps-0-38BDF8?style=flat-square&labelColor=0F172A)](#架构原理)
 [![支持平台](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-64748B?style=flat-square&labelColor=0F172A)](#快速开始)
 [![MIT 协议](https://img.shields.io/badge/license-MIT-22C55E?style=flat-square&labelColor=0F172A)](LICENSE)
+[![Glama MCP Server](https://glama.ai/mcp/servers/Nodifferentiable/agy-cua-desktop/badges/score.svg)](https://glama.ai/mcp/servers/Nodifferentiable/agy-cua-desktop)
 
 [English](README.md) · 简体中文 · [为什么升级 Computer Use？](#为什么传统-computer-use-不够好用) · [实战场景](#computer-use-典型实战场景) · [快速开始](#快速开始) · [工具目录](#工具全景目录) · [Turbo 安全模型](#turbo-模式安全模型) · [Star 趋势](#支持项目与-star-趋势)
 
@@ -29,6 +30,10 @@
 | Eager 工具 Schema 体积 | 主会话截图污染 | 资源管理器 / Office 读取 | `Turbo` 模式风控 |
 | :---: | :---: | :---: | :---: |
 | **7 个 Eager（`158–326` 字符）**<br><sub>彻底修复 `get_window_state` 超 `4096` 字符被丢弃</sub> | **0**<br><sub>图像循环隔离在 `cua-operator` (`flash`)</sub> | **`<150 ms` COM**<br><sub>`desktop_fast_context` 零截图直读</sub> | **零手动配置**<br><sub>`PreToolUse` 强制二次确认 + 自指/凭据双禁</sub> |
+
+<p align="center">
+  <img src="assets/demo-computer-use-zh.gif" alt="agy-cua-desktop 15 秒实操演示：你在编辑器正常打字的同时，后台无头完成桌面端表单录入与安全护栏拦截" width="100%" />
+</p>
 
 ## 为什么传统 Computer Use 不够好用？
 
@@ -99,6 +104,8 @@ claude mcp add agy-cua-desktop -- npx -y github:Nodifferentiable/agy-cua-desktop
 }
 ```
 *（运行 `npx -y github:Nodifferentiable/agy-cua-desktop mcp-config` 可直接生成可复制的 JSON 配置片段。）*
+
+> **Glama MCP 目录与在线调试：** 可前往 [agy-cua-desktop Glama 主页](https://glama.ai/mcp/servers/Nodifferentiable/agy-cua-desktop) 浏览在线工具 Schema 与质量评分（TDQS），并通过 [MCP Inspector](https://glama.ai/mcp/inspector) 在线预览与调试。
 
 > [!TIP]
 > **已在 Antigravity Desktop 开启 `Turbo` 模式？** 你不需要在 **Settings → General → Tool permissions** 手动填写任何规则！插件内置的 `hooks.json`（`PreToolUse`）与 `policy.ts` 会自动放行常规操作，仅在 `kill_app` 或支付/永久删除等高危操作时弹出原生确认卡。

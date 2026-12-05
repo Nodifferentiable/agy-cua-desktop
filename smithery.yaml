@@ -1,0 +1,47 @@
+# Smithery configuration file: https://smithery.ai/docs/config
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      policyMode:
+        type: string
+        enum: [smart, strict-background, unrestricted]
+        default: smart
+        description: Desktop safety and background input delivery policy mode.
+      enableBrowserTools:
+        type: boolean
+        default: true
+        description: Expose local logged-in Chrome/Edge browser_* tools.
+      textOnly:
+        type: boolean
+        default: false
+        description: Strip screenshots from tool responses to protect prompt cache.
+      collisionCheckMs:
+        type: integer
+        default: 120
+        description: Milliseconds to sample physical cursor motion before foreground fallback.
+  commandFunction: |-
+    (config) => {
+      const env = {};
+      if (config.policyMode) env.AGY_CUA_POLICY_MODE = String(config.policyMode);
+      if (typeof config.enableBrowserTools === "boolean") {
+        env.AGY_CUA_ENABLE_BROWSER_TOOLS = config.enableBrowserTools ? "1" : "0";
+      }
+      if (typeof config.textOnly === "boolean") {
+        env.AGY_CUA_TEXT_ONLY = config.textOnly ? "1" : "0";
+      }
+      if (typeof config.collisionCheckMs === "number") {
+        env.AGY_CUA_COLLISION_CHECK_MS = String(config.collisionCheckMs);
+      }
+      return {
+        command: "node",
+        args: ["dist/mcp-server.mjs"],
+        env
+      };
+    }
+  exampleConfig:
+    policyMode: smart
+    enableBrowserTools: true
+    textOnly: false
+    collisionCheckMs: 120
