@@ -25,6 +25,8 @@ English · [简体中文](README.zh-CN.md) · [Why Computer Use?](#why-rethink-c
 
 <br />
 
+> **Part of [Antigravity Plugins & Skills Suite](https://github.com/Nodifferentiable/antigravity-plugins)** — One-command installer & toolkit alongside [`agy-memory-harness`](https://github.com/Nodifferentiable/agy-memory-harness), [`agy-context-monitor`](https://github.com/Nodifferentiable/agy-context-monitor), [`agy-cua-desktop`](https://github.com/Nodifferentiable/agy-cua-desktop), and [`agy-github`](https://github.com/Nodifferentiable/agy-github).
+
 **`agy-cua-desktop`** brings fast, safe **Computer Use** (desktop GUI + logged-in browser automation on **Windows, macOS, and Linux**) to **Google Antigravity**, **Claude Code**, **Cursor**, **OpenAI Codex CLI**, **Windsurf**, **Cline**, and **Gemini CLI** via official **[Cua Driver](https://cua.ai/docs/cua-driver)**. Instead of hijacking your physical mouse and burning tokens on slow full-screen screenshot loops, it pairs **zero-screenshot COM introspection (`desktop_fast_context`)**, **compact 2-tier MCP curation**, **isolated subagent execution (`cua-operator`)**, and **built-in `PreToolUse` safety guardrails**—operating desktop apps in the background while you keep typing uninterrupted.
 
 | Eager Schema Footprint | Main-Session Screenshots | Explorer / Office Lookup | `Turbo`-Mode Guardrails |
@@ -263,6 +265,18 @@ agy-cua-desktop/
 - **macOS (missing Accessibility tree or screenshots)**: Run `cua-driver permissions grant` and enable Accessibility & Screen Recording for your terminal / Cua Driver.
 - **Linux (headless or Wayland issues)**: Ensure `cua-driver serve` is started inside an active X11/XWayland desktop session.
 - **Updating & Uninstalling**: Run `node ~/.gemini/config/plugins/agy-cua-desktop/scripts/install.mjs update` (preserves your custom `rules/AGENTS.local.md`) or `uninstall` to remove cleanly.
+
+## Antigravity Plugins & Skills Suite
+
+Explore the full first-party Antigravity plugin suite via **[Antigravity Plugins & Skills Suite (`Nodifferentiable/antigravity-plugins`)](https://github.com/Nodifferentiable/antigravity-plugins)**:
+
+| Repository | Role | Highlights |
+| :--- | :--- | :--- |
+| **[antigravity-plugins](https://github.com/Nodifferentiable/antigravity-plugins)** | Flagship Suite Hub | One-command interactive installer (`suite.mjs`), skill-only meta-plugin, cross-plugin playbooks & engineering standards |
+| **[agy-memory-harness](https://github.com/Nodifferentiable/agy-memory-harness)** | Cognition & Memory (`v0.4.0`) | Live session-following trajectory inspector with Chinese translation, Project <-> Global skill/rule workbench & 5-track memory |
+| **[agy-context-monitor](https://github.com/Nodifferentiable/agy-context-monitor)** | Compute & Cache (`v1.0.0`) | Exact context window fill, 3-way cache hit rate, `1:0.1:5` API-equivalent credits, `tok/s` speed & Windows topbar capsule |
+| **[agy-cua-desktop](https://github.com/Nodifferentiable/agy-cua-desktop)** *(This Repo)* | Desktop & Browser (`v0.2.0`) | 5-tier script-first, background-first desktop GUI & logged-in Chrome/Edge automation with `<150 ms` COM probe |
+| **[agy-github](https://github.com/Nodifferentiable/agy-github)** | GitHub & Guardrails (`v0.1.0`) | Zero-plaintext `gh` OAuth bridge to Official Remote MCP (46+ tools), sandbox-safe `github_api` & 4-tier `Turbo` guardrails |
 
 ## Contributing, Security & License
 

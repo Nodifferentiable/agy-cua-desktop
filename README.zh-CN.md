@@ -25,6 +25,8 @@
 
 <br />
 
+> **所属套件：[Antigravity Plugins & Skills Suite](https://github.com/Nodifferentiable/antigravity-plugins)** — 可与 [`agy-memory-harness`](https://github.com/Nodifferentiable/agy-memory-harness)、[`agy-context-monitor`](https://github.com/Nodifferentiable/agy-context-monitor)、[`agy-cua-desktop`](https://github.com/Nodifferentiable/agy-cua-desktop) 与 [`agy-github`](https://github.com/Nodifferentiable/agy-github) 通过旗舰总仓一键组合安装。
+
 **`agy-cua-desktop`** 同时是开箱即用的 **通用 Computer Use MCP Server**（无缝接入 **Claude Code、Cursor、OpenAI Codex CLI、Windsurf、Cline、Gemini CLI** 等任意 MCP 客户端）与 **Google Antigravity**（Desktop 2.0、CLI `agy` 与 IDE）深度增强插件，底层由官方 **[Cua Driver](https://cua.ai/docs/cua-driver)** 驱动。相比“全屏截图 → 模型看图 → 抢鼠标移动点击”的传统 Computer Use 慢循环，它通过**毫秒级零截图 COM 内省（`desktop_fast_context`）**、**后台无头脚本执行**、**`cua-operator` 子代理多模态隔离**以及 **双层 `PreToolUse` 安全风控**，让你在正常打字编程的同时让 AI 在后台安全接管桌面软件与已登录浏览器。
 
 | Eager 工具 Schema 体积 | 主会话截图污染 | 资源管理器 / Office 读取 | `Turbo` 模式风控 |
@@ -266,6 +268,18 @@ agy-cua-desktop/
 - **macOS（缺少 UIA 树或截图权限）**：运行 `cua-driver permissions grant`，在系统设置中为终端 / Cua Driver 开启「辅助功能」与「屏幕录制」权限。
 - **Linux（无法捕获桌面）**：确保在已激活的 X11 / XWayland 桌面会话内启动 `cua-driver serve`。
 - **更新与卸载**：执行 `node ~/.gemini/config/plugins/agy-cua-desktop/scripts/install.mjs update` 更新（自动保留你的自定义 `rules/AGENTS.local.md`），执行 `uninstall` 即可干净卸载。
+
+## Antigravity 插件套件矩阵
+
+`agy-cua-desktop` 隶属于 **[Antigravity Plugins & Skills Suite (`Nodifferentiable/antigravity-plugins`)](https://github.com/Nodifferentiable/antigravity-plugins)** 纯原创全栈插件矩阵，可单仓独立运行，也可通过总仓一条命令组合安装：
+
+| 仓库 | 定位 | 核心能力 |
+| :--- | :--- | :--- |
+| **[antigravity-plugins](https://github.com/Nodifferentiable/antigravity-plugins)** | 旗舰门户总仓 | 跨平台交互安装器（`suite.mjs`）、零开销纯技能元插件、跨插件实战编排与工程规范 |
+| **[agy-memory-harness](https://github.com/Nodifferentiable/agy-memory-harness)** | 认知与记忆层 (`v0.4.0`) | 实时会话跟随轨迹中文透视、项目⇄全局技能规则工坊与零 Git 污染五轨记忆 |
+| **[agy-context-monitor](https://github.com/Nodifferentiable/agy-context-monitor)** | 算力与缓存层 (`v1.0.0`) | 精确上下文窗口占用、三类缓存命中率、`1:0.1:5` 等效额度、`tok/s` 测速与 Windows 顶栏胶囊 |
+| **[agy-cua-desktop](https://github.com/Nodifferentiable/agy-cua-desktop)** *（当前仓库）* | 本机桌面与浏览器 (`v0.2.0`) | 5 级脚本优先、后台不抢鼠的桌面 GUI 与已登录 Chrome/Edge 自动化（`<150 ms` COM 内省） |
+| **[agy-github](https://github.com/Nodifferentiable/agy-github)** | GitHub 与安全护栏 (`v0.1.0`) | 零明文 `gh` OAuth 桥接 GitHub 官方远程 MCP（46+ 工具）、沙盒安全 `github_api` 与四级 `Turbo` 硬护栏 |
 
 ## 参与贡献、安全与开源协议
 
