@@ -4,6 +4,16 @@
   "description": "Fast, background-first Computer Use MCP server and Google Antigravity plugin — script-first desktop GUI & logged-in browser automation on Windows, macOS, and Linux powered by Cua Driver",
   "type": "module",
   "author": "Nodifferentiable <124804926+Nodifferentiable@users.noreply.github.com>",
+  "contributors": [
+    {
+      "name": "Nodifferentiable",
+      "url": "https://github.com/Nodifferentiable"
+    },
+    {
+      "name": "huxin-li",
+      "url": "https://github.com/huxin-li"
+    }
+  ],
   "homepage": "https://github.com/Nodifferentiable/agy-cua-desktop#readme",
   "repository": {
     "type": "git",
