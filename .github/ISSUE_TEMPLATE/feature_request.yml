@@ -1,0 +1,31 @@
+name: Feature Request
+description: Suggest a new Computer Use tool improvement, guardrail, or platform capability
+title: "[Feat]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Use Case
+      description: What desktop GUI, browser, or MCP workflow are you trying to automate?
+    validations:
+      required: true
+  - type: dropdown
+    id: client
+    attributes:
+      label: Target Client / Surface
+      options:
+        - Google Antigravity (Desktop / IDE / agy CLI)
+        - Claude Code
+        - Cursor
+        - OpenAI Codex CLI
+        - Other MCP Client
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed Behavior
+      description: How should agy-cua-desktop handle this (e.g., new CLI option, policy mode rule, COM probe, or MCP tool curation)?
+    validations:
+      required: true
