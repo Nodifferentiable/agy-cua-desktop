@@ -9,10 +9,10 @@ set -eu
 #   ./install.sh doctor
 #   ./install.sh uninstall
 # Remote usage:
-#   curl -fsSL https://raw.githubusercontent.com/Nodifferentiable/agy-cua-desktop/main/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/antigravity-plugins/agy-cua-desktop/main/install.sh | sh
 
 PLUGIN_NAME="agy-cua-desktop"
-DEFAULT_REPO="https://github.com/Nodifferentiable/agy-cua-desktop.git"
+DEFAULT_REPO="https://github.com/antigravity-plugins/agy-cua-desktop.git"
 if [ -n "${HOME:-}" ]; then
   DEFAULT_TARGET="${HOME}/.gemini/config/plugins/${PLUGIN_NAME}"
 else

@@ -24,7 +24,7 @@
 
 1. **Verify reproducible bundles (`dist/` == `src/`)**:
    ```bash
-   git clone --branch v0.2.0 --depth 1 https://github.com/Nodifferentiable/agy-cua-desktop.git
+   git clone --branch v0.2.0 --depth 1 https://github.com/antigravity-plugins/agy-cua-desktop.git
    cd agy-cua-desktop && npm ci && npm run build && git diff --exit-code -- dist/
    ```
 2. **Inspect outbound network / process sinks**:
@@ -44,4 +44,4 @@ Please **do not** open a public GitHub issue for suspected security vulnerabilit
 
 Instead, report vulnerabilities privately via **GitHub Security Advisories**:
 
-- https://github.com/Nodifferentiable/agy-cua-desktop/security/advisories/new
+- https://github.com/antigravity-plugins/agy-cua-desktop/security/advisories/new

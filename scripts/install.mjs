@@ -458,7 +458,7 @@ async function main() {
             mcpServers: {
               "agy-cua-desktop": {
                 command: "npx",
-                args: ["-y", "github:Nodifferentiable/agy-cua-desktop", "mcp"],
+                args: ["-y", "github:antigravity-plugins/agy-cua-desktop", "mcp"],
               },
             },
           },

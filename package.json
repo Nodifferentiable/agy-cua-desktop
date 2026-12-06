@@ -14,13 +14,13 @@
       "url": "https://github.com/huxin-li"
     }
   ],
-  "homepage": "https://github.com/Nodifferentiable/agy-cua-desktop#readme",
+  "homepage": "https://github.com/antigravity-plugins/agy-cua-desktop#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Nodifferentiable/agy-cua-desktop.git"
+    "url": "https://github.com/antigravity-plugins/agy-cua-desktop.git"
   },
   "bugs": {
-    "url": "https://github.com/Nodifferentiable/agy-cua-desktop/issues"
+    "url": "https://github.com/antigravity-plugins/agy-cua-desktop/issues"
   },
   "license": "MIT",
   "engines": {

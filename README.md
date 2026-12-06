@@ -10,14 +10,14 @@
 
 **Fast, Background-First Computer Use MCP Server & Google Antigravity Plugin**
 
-[![Version](https://img.shields.io/github/v/tag/Nodifferentiable/agy-cua-desktop?label=version&sort=semver&style=flat-square&color=38BDF8&labelColor=0F172A)](CHANGELOG.md)
-[![CI](https://img.shields.io/github/actions/workflow/status/Nodifferentiable/agy-cua-desktop/ci.yml?branch=main&label=CI&style=flat-square&logo=githubactions&logoColor=white&labelColor=0F172A)](https://github.com/Nodifferentiable/agy-cua-desktop/actions/workflows/ci.yml)
-[![GitHub Stars](https://img.shields.io/github/stars/Nodifferentiable/agy-cua-desktop?style=flat-square&color=FACC15&labelColor=0F172A)](https://github.com/Nodifferentiable/agy-cua-desktop/stargazers)
+[![Version](https://img.shields.io/github/v/tag/antigravity-plugins/agy-cua-desktop?label=version&sort=semver&style=flat-square&color=38BDF8&labelColor=0F172A)](CHANGELOG.md)
+[![CI](https://img.shields.io/github/actions/workflow/status/antigravity-plugins/agy-cua-desktop/ci.yml?branch=main&label=CI&style=flat-square&logo=githubactions&logoColor=white&labelColor=0F172A)](https://github.com/antigravity-plugins/agy-cua-desktop/actions/workflows/ci.yml)
+[![GitHub Stars](https://img.shields.io/github/stars/antigravity-plugins/agy-cua-desktop?style=flat-square&color=FACC15&labelColor=0F172A)](https://github.com/antigravity-plugins/agy-cua-desktop/stargazers)
 [![Node.js >= 20](https://img.shields.io/badge/node-%3E%3D20-22C55E?style=flat-square&logo=node.js&logoColor=white&labelColor=0F172A)](#quick-start)
 [![Runtime Dependencies: 0](https://img.shields.io/badge/runtime%20deps-0-38BDF8?style=flat-square&labelColor=0F172A)](#architecture)
 [![Platforms](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-64748B?style=flat-square&labelColor=0F172A)](#quick-start)
 [![MIT License](https://img.shields.io/badge/license-MIT-22C55E?style=flat-square&labelColor=0F172A)](LICENSE)
-[![Glama MCP Server](https://glama.ai/mcp/servers/Nodifferentiable/agy-cua-desktop/badges/score.svg)](https://glama.ai/mcp/servers/Nodifferentiable/agy-cua-desktop)
+[![Glama MCP Server](https://glama.ai/mcp/servers/antigravity-plugins/agy-cua-desktop/badges/score.svg)](https://glama.ai/mcp/servers/antigravity-plugins/agy-cua-desktop)
 
 English · [简体中文](README.zh-CN.md) · [Why Computer Use?](#why-rethink-computer-use) · [Use Cases](#real-world-computer-use-scenarios) · [Quick Start](#quick-start) · [Tool Catalog](#tool-catalog) · [Security Model](#security-model) · [Star History](#star-history)
 
@@ -25,7 +25,7 @@ English · [简体中文](README.zh-CN.md) · [Why Computer Use?](#why-rethink-c
 
 <br />
 
-> **Part of [Antigravity Plugins & Skills Suite](https://github.com/Nodifferentiable/antigravity-plugins)** — One-command installer & toolkit alongside [`agy-memory-harness`](https://github.com/Nodifferentiable/agy-memory-harness), [`agy-context-monitor`](https://github.com/Nodifferentiable/agy-context-monitor), [`agy-cua-desktop`](https://github.com/Nodifferentiable/agy-cua-desktop), and [`agy-github`](https://github.com/Nodifferentiable/agy-github).
+> **Part of [Antigravity Plugins & Skills Suite](https://github.com/antigravity-plugins/antigravity-plugins)** — One-command installer & toolkit alongside [`agy-memory-harness`](https://github.com/antigravity-plugins/agy-memory-harness), [`agy-context-monitor`](https://github.com/antigravity-plugins/agy-context-monitor), [`agy-cua-desktop`](https://github.com/antigravity-plugins/agy-cua-desktop), and [`agy-github`](https://github.com/antigravity-plugins/agy-github).
 
 **`agy-cua-desktop`** brings fast, safe **Computer Use** (desktop GUI + logged-in browser automation on **Windows, macOS, and Linux**) to **Google Antigravity**, **Claude Code**, **Cursor**, **OpenAI Codex CLI**, **Windsurf**, **Cline**, and **Gemini CLI** via official **[Cua Driver](https://cua.ai/docs/cua-driver)**. Instead of hijacking your physical mouse and burning tokens on slow full-screen screenshot loops, it pairs **zero-screenshot COM introspection (`desktop_fast_context`)**, **compact 2-tier MCP curation**, **isolated subagent execution (`cua-operator`)**, and **built-in `PreToolUse` safety guardrails**—operating desktop apps in the background while you keep typing uninterrupted.
 
@@ -65,24 +65,24 @@ Unlocks the full bundle: 2-tier MCP server + `cua-operator` isolated subagent + 
 **Windows (PowerShell):**
 ```powershell
 # Plugin only
-irm https://raw.githubusercontent.com/Nodifferentiable/agy-cua-desktop/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/antigravity-plugins/agy-cua-desktop/main/install.ps1 | iex
 
 # Plugin + official Cua Driver (with Windows background autostart)
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Nodifferentiable/agy-cua-desktop/main/install.ps1))) --with-driver
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/antigravity-plugins/agy-cua-desktop/main/install.ps1))) --with-driver
 ```
 
 **macOS / Linux:**
 ```bash
 # Plugin only
-curl -fsSL https://raw.githubusercontent.com/Nodifferentiable/agy-cua-desktop/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/antigravity-plugins/agy-cua-desktop/main/install.sh | sh
 
 # Plugin + official Cua Driver
-curl -fsSL https://raw.githubusercontent.com/Nodifferentiable/agy-cua-desktop/main/install.sh | sh -s -- --with-driver
+curl -fsSL https://raw.githubusercontent.com/antigravity-plugins/agy-cua-desktop/main/install.sh | sh -s -- --with-driver
 ```
 
 **Any OS (via GitHub `npx`):**
 ```bash
-npx -y github:Nodifferentiable/agy-cua-desktop install --with-driver
+npx -y github:antigravity-plugins/agy-cua-desktop install --with-driver
 ```
 
 ### Option B: Universal Computer Use MCP Server (Claude Code, Cursor, Codex, Windsurf, Cline)
@@ -92,7 +92,7 @@ npx -y github:Nodifferentiable/agy-cua-desktop install --with-driver
 
 ```bash
 # Claude Code one-liner
-claude mcp add agy-cua-desktop -- npx -y github:Nodifferentiable/agy-cua-desktop mcp
+claude mcp add agy-cua-desktop -- npx -y github:antigravity-plugins/agy-cua-desktop mcp
 ```
 
 ```json
@@ -100,14 +100,14 @@ claude mcp add agy-cua-desktop -- npx -y github:Nodifferentiable/agy-cua-desktop
   "mcpServers": {
     "agy-cua-desktop": {
       "command": "npx",
-      "args": ["-y", "github:Nodifferentiable/agy-cua-desktop", "mcp"]
+      "args": ["-y", "github:antigravity-plugins/agy-cua-desktop", "mcp"]
     }
   }
 }
 ```
-*(Run `npx -y github:Nodifferentiable/agy-cua-desktop mcp-config` to print copyable JSON snippets.)*
+*(Run `npx -y github:antigravity-plugins/agy-cua-desktop mcp-config` to print copyable JSON snippets.)*
 
-> **Glama MCP Directory & Online Inspector:** Browse the live tool schemas, inspect the Tool Definition Quality Score (TDQS), and test tools online via [MCP Inspector](https://glama.ai/mcp/inspector) on the [agy-cua-desktop Glama listing](https://glama.ai/mcp/servers/Nodifferentiable/agy-cua-desktop).
+> **Glama MCP Directory & Online Inspector:** Browse the live tool schemas, inspect the Tool Definition Quality Score (TDQS), and test tools online via [MCP Inspector](https://glama.ai/mcp/inspector) on the [agy-cua-desktop Glama listing](https://glama.ai/mcp/servers/antigravity-plugins/agy-cua-desktop).
 
 > [!TIP]
 > **Using Antigravity Desktop `Turbo` Mode?** Zero manual setup in **Settings → General → Tool permissions** is needed! Built-in `hooks.json` (`PreToolUse`) + `policy.ts` allow routine desktop work automatically while popping native confirmation prompts on `kill_app` and financial/permanent-delete actions.
@@ -117,7 +117,7 @@ claude mcp add agy-cua-desktop -- npx -y github:Nodifferentiable/agy-cua-desktop
 
 #### Local Clone (Any OS)
 ```bash
-git clone https://github.com/Nodifferentiable/agy-cua-desktop.git
+git clone https://github.com/antigravity-plugins/agy-cua-desktop.git
 cd agy-cua-desktop
 node scripts/install.mjs install --with-driver
 ```
@@ -134,12 +134,12 @@ node scripts/install.mjs install --project /path/to/your-repo
   "mcpServers": {
     "agy-cua-desktop": {
       "command": "npx",
-      "args": ["-y", "github:Nodifferentiable/agy-cua-desktop", "mcp"]
+      "args": ["-y", "github:antigravity-plugins/agy-cua-desktop", "mcp"]
     }
   }
 }
 ```
-Run `npx -y github:Nodifferentiable/agy-cua-desktop mcp-config` to print ready-to-paste JSON configs.
+Run `npx -y github:antigravity-plugins/agy-cua-desktop mcp-config` to print ready-to-paste JSON configs.
 
 #### Native Antigravity CLI (`agy`)
 ```bash
@@ -149,7 +149,7 @@ agy plugin enable agy-cua-desktop
 
 #### Ask Antigravity Directly
 ```text
-Clone https://github.com/Nodifferentiable/agy-cua-desktop.git to ~/.gemini/config/plugins/agy-cua-desktop, run `node ~/.gemini/config/plugins/agy-cua-desktop/scripts/install.mjs install --with-driver`, and confirm status with `doctor`.
+Clone https://github.com/antigravity-plugins/agy-cua-desktop.git to ~/.gemini/config/plugins/agy-cua-desktop, run `node ~/.gemini/config/plugins/agy-cua-desktop/scripts/install.mjs install --with-driver`, and confirm status with `doctor`.
 ```
 
 </details>
@@ -268,15 +268,15 @@ agy-cua-desktop/
 
 ## Antigravity Plugins & Skills Suite
 
-Explore the full first-party Antigravity plugin suite via **[Antigravity Plugins & Skills Suite (`Nodifferentiable/antigravity-plugins`)](https://github.com/Nodifferentiable/antigravity-plugins)**:
+Explore the full first-party Antigravity plugin suite via **[Antigravity Plugins & Skills Suite (`antigravity-plugins/antigravity-plugins`)](https://github.com/antigravity-plugins/antigravity-plugins)**:
 
 | Repository | Role | Highlights |
 | :--- | :--- | :--- |
-| **[antigravity-plugins](https://github.com/Nodifferentiable/antigravity-plugins)** | Flagship Suite Hub | One-command interactive installer (`suite.mjs`), skill-only meta-plugin, cross-plugin playbooks & engineering standards |
-| **[agy-memory-harness](https://github.com/Nodifferentiable/agy-memory-harness)** | Cognition & Memory (`v0.4.0`) | Live session-following trajectory inspector with Chinese translation, Project <-> Global skill/rule workbench & 5-track memory |
-| **[agy-context-monitor](https://github.com/Nodifferentiable/agy-context-monitor)** | Compute & Cache (`v1.0.0`) | Exact context window fill, 3-way cache hit rate, `1:0.1:5` API-equivalent credits, `tok/s` speed & Windows topbar capsule |
-| **[agy-cua-desktop](https://github.com/Nodifferentiable/agy-cua-desktop)** *(This Repo)* | Desktop & Browser (`v0.2.0`) | 5-tier script-first, background-first desktop GUI & logged-in Chrome/Edge automation with `<150 ms` COM probe |
-| **[agy-github](https://github.com/Nodifferentiable/agy-github)** | GitHub & Guardrails (`v0.1.0`) | Zero-plaintext `gh` OAuth bridge to Official Remote MCP (46+ tools), sandbox-safe `github_api` & 4-tier `Turbo` guardrails |
+| **[antigravity-plugins](https://github.com/antigravity-plugins/antigravity-plugins)** | Flagship Suite Hub | One-command interactive installer (`suite.mjs`), skill-only meta-plugin, cross-plugin playbooks & engineering standards |
+| **[agy-memory-harness](https://github.com/antigravity-plugins/agy-memory-harness)** | Cognition & Memory (`v0.4.0`) | Live session-following trajectory inspector with Chinese translation, Project <-> Global skill/rule workbench & 5-track memory |
+| **[agy-context-monitor](https://github.com/antigravity-plugins/agy-context-monitor)** | Compute & Cache (`v1.0.0`) | Exact context window fill, 3-way cache hit rate, `1:0.1:5` API-equivalent credits, `tok/s` speed & Windows topbar capsule |
+| **[agy-cua-desktop](https://github.com/antigravity-plugins/agy-cua-desktop)** *(This Repo)* | Desktop & Browser (`v0.2.0`) | 5-tier script-first, background-first desktop GUI & logged-in Chrome/Edge automation with `<150 ms` COM probe |
+| **[agy-github](https://github.com/antigravity-plugins/agy-github)** | GitHub & Guardrails (`v0.1.0`) | Zero-plaintext `gh` OAuth bridge to Official Remote MCP (46+ tools), sandbox-safe `github_api` & 4-tier `Turbo` guardrails |
 
 ## Contributing, Security & License
 
@@ -288,10 +288,10 @@ Explore the full first-party Antigravity plugin suite via **[Antigravity Plugins
 
 If **`agy-cua-desktop`** powers up your **Computer Use** workflows, please give it a ⭐ **Star** on GitHub so more developers can discover it!
 
-<a href="https://www.star-history.com/#Nodifferentiable/agy-cua-desktop&Date">
+<a href="https://www.star-history.com/#antigravity-plugins/agy-cua-desktop&Date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Nodifferentiable/agy-cua-desktop&type=Date&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=Nodifferentiable/agy-cua-desktop&type=Date" />
-    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=Nodifferentiable/agy-cua-desktop&type=Date" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=antigravity-plugins/agy-cua-desktop&type=Date&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=antigravity-plugins/agy-cua-desktop&type=Date" />
+    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=antigravity-plugins/agy-cua-desktop&type=Date" />
   </picture>
 </a>

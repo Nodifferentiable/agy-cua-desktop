@@ -35,7 +35,7 @@ body:
     id: doctor
     attributes:
       label: Doctor Output
-      description: Paste output of `node ~/.gemini/config/plugins/agy-cua-desktop/scripts/install.mjs doctor` (or `npx -y github:Nodifferentiable/agy-cua-desktop doctor`).
+      description: Paste output of `node ~/.gemini/config/plugins/agy-cua-desktop/scripts/install.mjs doctor` (or `npx -y github:antigravity-plugins/agy-cua-desktop doctor`).
       render: json
     validations:
       required: false

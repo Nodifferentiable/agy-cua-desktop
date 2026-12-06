@@ -10,14 +10,14 @@
 
 **「脚本优先、后台不抢鼠标」的新一代 Computer Use 桌面智能体（通用 MCP 服务 + Google Antigravity 插件）**
 
-[![版本](https://img.shields.io/github/v/tag/Nodifferentiable/agy-cua-desktop?label=version&sort=semver&style=flat-square&color=38BDF8&labelColor=0F172A)](CHANGELOG.md)
-[![CI](https://img.shields.io/github/actions/workflow/status/Nodifferentiable/agy-cua-desktop/ci.yml?branch=main&label=CI&style=flat-square&logo=githubactions&logoColor=white&labelColor=0F172A)](https://github.com/Nodifferentiable/agy-cua-desktop/actions/workflows/ci.yml)
-[![GitHub Stars](https://img.shields.io/github/stars/Nodifferentiable/agy-cua-desktop?style=flat-square&color=FACC15&labelColor=0F172A)](https://github.com/Nodifferentiable/agy-cua-desktop/stargazers)
+[![版本](https://img.shields.io/github/v/tag/antigravity-plugins/agy-cua-desktop?label=version&sort=semver&style=flat-square&color=38BDF8&labelColor=0F172A)](CHANGELOG.md)
+[![CI](https://img.shields.io/github/actions/workflow/status/antigravity-plugins/agy-cua-desktop/ci.yml?branch=main&label=CI&style=flat-square&logo=githubactions&logoColor=white&labelColor=0F172A)](https://github.com/antigravity-plugins/agy-cua-desktop/actions/workflows/ci.yml)
+[![GitHub Stars](https://img.shields.io/github/stars/antigravity-plugins/agy-cua-desktop?style=flat-square&color=FACC15&labelColor=0F172A)](https://github.com/antigravity-plugins/agy-cua-desktop/stargazers)
 [![Node.js >= 20](https://img.shields.io/badge/node-%3E%3D20-22C55E?style=flat-square&logo=node.js&logoColor=white&labelColor=0F172A)](#快速开始)
 [![零运行期依赖](https://img.shields.io/badge/runtime%20deps-0-38BDF8?style=flat-square&labelColor=0F172A)](#架构原理)
 [![支持平台](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-64748B?style=flat-square&labelColor=0F172A)](#快速开始)
 [![MIT 协议](https://img.shields.io/badge/license-MIT-22C55E?style=flat-square&labelColor=0F172A)](LICENSE)
-[![Glama MCP Server](https://glama.ai/mcp/servers/Nodifferentiable/agy-cua-desktop/badges/score.svg)](https://glama.ai/mcp/servers/Nodifferentiable/agy-cua-desktop)
+[![Glama MCP Server](https://glama.ai/mcp/servers/antigravity-plugins/agy-cua-desktop/badges/score.svg)](https://glama.ai/mcp/servers/antigravity-plugins/agy-cua-desktop)
 
 [English](README.md) · 简体中文 · [为什么升级 Computer Use？](#为什么传统-computer-use-不够好用) · [实战场景](#computer-use-典型实战场景) · [快速开始](#快速开始) · [工具目录](#工具全景目录) · [Turbo 安全模型](#turbo-模式安全模型) · [Star 趋势](#支持项目与-star-趋势)
 
@@ -25,7 +25,7 @@
 
 <br />
 
-> **所属套件：[Antigravity Plugins & Skills Suite](https://github.com/Nodifferentiable/antigravity-plugins)** — 可与 [`agy-memory-harness`](https://github.com/Nodifferentiable/agy-memory-harness)、[`agy-context-monitor`](https://github.com/Nodifferentiable/agy-context-monitor)、[`agy-cua-desktop`](https://github.com/Nodifferentiable/agy-cua-desktop) 与 [`agy-github`](https://github.com/Nodifferentiable/agy-github) 通过旗舰总仓一键组合安装。
+> **所属套件：[Antigravity Plugins & Skills Suite](https://github.com/antigravity-plugins/antigravity-plugins)** — 可与 [`agy-memory-harness`](https://github.com/antigravity-plugins/agy-memory-harness)、[`agy-context-monitor`](https://github.com/antigravity-plugins/agy-context-monitor)、[`agy-cua-desktop`](https://github.com/antigravity-plugins/agy-cua-desktop) 与 [`agy-github`](https://github.com/antigravity-plugins/agy-github) 通过旗舰总仓一键组合安装。
 
 **`agy-cua-desktop`** 同时是开箱即用的 **通用 Computer Use MCP Server**（无缝接入 **Claude Code、Cursor、OpenAI Codex CLI、Windsurf、Cline、Gemini CLI** 等任意 MCP 客户端）与 **Google Antigravity**（Desktop 2.0、CLI `agy` 与 IDE）深度增强插件，底层由官方 **[Cua Driver](https://cua.ai/docs/cua-driver)** 驱动。相比“全屏截图 → 模型看图 → 抢鼠标移动点击”的传统 Computer Use 慢循环，它通过**毫秒级零截图 COM 内省（`desktop_fast_context`）**、**后台无头脚本执行**、**`cua-operator` 子代理多模态隔离**以及 **双层 `PreToolUse` 安全风控**，让你在正常打字编程的同时让 AI 在后台安全接管桌面软件与已登录浏览器。
 
@@ -65,24 +65,24 @@
 **Windows（PowerShell）：**
 ```powershell
 # 仅安装插件
-irm https://raw.githubusercontent.com/Nodifferentiable/agy-cua-desktop/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/antigravity-plugins/agy-cua-desktop/main/install.ps1 | iex
 
 # 插件 + 官方 Cua Driver 一并安装（含 Windows 后台自启）
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Nodifferentiable/agy-cua-desktop/main/install.ps1))) --with-driver
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/antigravity-plugins/agy-cua-desktop/main/install.ps1))) --with-driver
 ```
 
 **macOS / Linux：**
 ```bash
 # 仅安装插件
-curl -fsSL https://raw.githubusercontent.com/Nodifferentiable/agy-cua-desktop/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/antigravity-plugins/agy-cua-desktop/main/install.sh | sh
 
 # 插件 + 官方 Cua Driver 一并安装
-curl -fsSL https://raw.githubusercontent.com/Nodifferentiable/agy-cua-desktop/main/install.sh | sh -s -- --with-driver
+curl -fsSL https://raw.githubusercontent.com/antigravity-plugins/agy-cua-desktop/main/install.sh | sh -s -- --with-driver
 ```
 
 **全平台通用（GitHub `npx`）：**
 ```bash
-npx -y github:Nodifferentiable/agy-cua-desktop install --with-driver
+npx -y github:antigravity-plugins/agy-cua-desktop install --with-driver
 ```
 
 ### 方式二：通用 Computer Use MCP Server（Claude Code / Cursor / Codex / Windsurf / Cline）
@@ -92,7 +92,7 @@ npx -y github:Nodifferentiable/agy-cua-desktop install --with-driver
 
 ```bash
 # Claude Code 一行接入
-claude mcp add agy-cua-desktop -- npx -y github:Nodifferentiable/agy-cua-desktop mcp
+claude mcp add agy-cua-desktop -- npx -y github:antigravity-plugins/agy-cua-desktop mcp
 ```
 
 ```json
@@ -100,14 +100,14 @@ claude mcp add agy-cua-desktop -- npx -y github:Nodifferentiable/agy-cua-desktop
   "mcpServers": {
     "agy-cua-desktop": {
       "command": "npx",
-      "args": ["-y", "github:Nodifferentiable/agy-cua-desktop", "mcp"]
+      "args": ["-y", "github:antigravity-plugins/agy-cua-desktop", "mcp"]
     }
   }
 }
 ```
-*（运行 `npx -y github:Nodifferentiable/agy-cua-desktop mcp-config` 可直接生成可复制的 JSON 配置片段。）*
+*（运行 `npx -y github:antigravity-plugins/agy-cua-desktop mcp-config` 可直接生成可复制的 JSON 配置片段。）*
 
-> **Glama MCP 目录与在线调试：** 可前往 [agy-cua-desktop Glama 主页](https://glama.ai/mcp/servers/Nodifferentiable/agy-cua-desktop) 浏览在线工具 Schema 与质量评分（TDQS），并通过 [MCP Inspector](https://glama.ai/mcp/inspector) 在线预览与调试。
+> **Glama MCP 目录与在线调试：** 可前往 [agy-cua-desktop Glama 主页](https://glama.ai/mcp/servers/antigravity-plugins/agy-cua-desktop) 浏览在线工具 Schema 与质量评分（TDQS），并通过 [MCP Inspector](https://glama.ai/mcp/inspector) 在线预览与调试。
 
 > [!TIP]
 > **已在 Antigravity Desktop 开启 `Turbo` 模式？** 你不需要在 **Settings → General → Tool permissions** 手动填写任何规则！插件内置的 `hooks.json`（`PreToolUse`）与 `policy.ts` 会自动放行常规操作，仅在 `kill_app` 或支付/永久删除等高危操作时弹出原生确认卡。
@@ -117,7 +117,7 @@ claude mcp add agy-cua-desktop -- npx -y github:Nodifferentiable/agy-cua-desktop
 
 #### 本地克隆安装（全平台通用）
 ```bash
-git clone https://github.com/Nodifferentiable/agy-cua-desktop.git
+git clone https://github.com/antigravity-plugins/agy-cua-desktop.git
 cd agy-cua-desktop
 node scripts/install.mjs install --with-driver
 ```
@@ -134,12 +134,12 @@ node scripts/install.mjs install --project /path/to/your-repo
   "mcpServers": {
     "agy-cua-desktop": {
       "command": "npx",
-      "args": ["-y", "github:Nodifferentiable/agy-cua-desktop", "mcp"]
+      "args": ["-y", "github:antigravity-plugins/agy-cua-desktop", "mcp"]
     }
   }
 }
 ```
-运行 `npx -y github:Nodifferentiable/agy-cua-desktop mcp-config` 可直接输出配置片段。
+运行 `npx -y github:antigravity-plugins/agy-cua-desktop mcp-config` 可直接输出配置片段。
 
 #### 使用 `agy` 官方 CLI 安装
 ```bash
@@ -149,7 +149,7 @@ agy plugin enable agy-cua-desktop
 
 #### 直接让 Antigravity 自动安装
 ```text
-请将 https://github.com/Nodifferentiable/agy-cua-desktop.git 克隆到 ~/.gemini/config/plugins/agy-cua-desktop，运行 `node ~/.gemini/config/plugins/agy-cua-desktop/scripts/install.mjs install --with-driver`，并用 doctor 验证状态。
+请将 https://github.com/antigravity-plugins/agy-cua-desktop.git 克隆到 ~/.gemini/config/plugins/agy-cua-desktop，运行 `node ~/.gemini/config/plugins/agy-cua-desktop/scripts/install.mjs install --with-driver`，并用 doctor 验证状态。
 ```
 
 </details>
@@ -271,15 +271,15 @@ agy-cua-desktop/
 
 ## Antigravity 插件套件矩阵
 
-`agy-cua-desktop` 隶属于 **[Antigravity Plugins & Skills Suite (`Nodifferentiable/antigravity-plugins`)](https://github.com/Nodifferentiable/antigravity-plugins)** 纯原创全栈插件矩阵，可单仓独立运行，也可通过总仓一条命令组合安装：
+`agy-cua-desktop` 隶属于 **[Antigravity Plugins & Skills Suite (`antigravity-plugins/antigravity-plugins`)](https://github.com/antigravity-plugins/antigravity-plugins)** 纯原创全栈插件矩阵，可单仓独立运行，也可通过总仓一条命令组合安装：
 
 | 仓库 | 定位 | 核心能力 |
 | :--- | :--- | :--- |
-| **[antigravity-plugins](https://github.com/Nodifferentiable/antigravity-plugins)** | 旗舰门户总仓 | 跨平台交互安装器（`suite.mjs`）、零开销纯技能元插件、跨插件实战编排与工程规范 |
-| **[agy-memory-harness](https://github.com/Nodifferentiable/agy-memory-harness)** | 认知与记忆层 (`v0.4.0`) | 实时会话跟随轨迹中文透视、项目⇄全局技能规则工坊与零 Git 污染五轨记忆 |
-| **[agy-context-monitor](https://github.com/Nodifferentiable/agy-context-monitor)** | 算力与缓存层 (`v1.0.0`) | 精确上下文窗口占用、三类缓存命中率、`1:0.1:5` 等效额度、`tok/s` 测速与 Windows 顶栏胶囊 |
-| **[agy-cua-desktop](https://github.com/Nodifferentiable/agy-cua-desktop)** *（当前仓库）* | 本机桌面与浏览器 (`v0.2.0`) | 5 级脚本优先、后台不抢鼠的桌面 GUI 与已登录 Chrome/Edge 自动化（`<150 ms` COM 内省） |
-| **[agy-github](https://github.com/Nodifferentiable/agy-github)** | GitHub 与安全护栏 (`v0.1.0`) | 零明文 `gh` OAuth 桥接 GitHub 官方远程 MCP（46+ 工具）、沙盒安全 `github_api` 与四级 `Turbo` 硬护栏 |
+| **[antigravity-plugins](https://github.com/antigravity-plugins/antigravity-plugins)** | 旗舰门户总仓 | 跨平台交互安装器（`suite.mjs`）、零开销纯技能元插件、跨插件实战编排与工程规范 |
+| **[agy-memory-harness](https://github.com/antigravity-plugins/agy-memory-harness)** | 认知与记忆层 (`v0.4.0`) | 实时会话跟随轨迹中文透视、项目⇄全局技能规则工坊与零 Git 污染五轨记忆 |
+| **[agy-context-monitor](https://github.com/antigravity-plugins/agy-context-monitor)** | 算力与缓存层 (`v1.0.0`) | 精确上下文窗口占用、三类缓存命中率、`1:0.1:5` 等效额度、`tok/s` 测速与 Windows 顶栏胶囊 |
+| **[agy-cua-desktop](https://github.com/antigravity-plugins/agy-cua-desktop)** *（当前仓库）* | 本机桌面与浏览器 (`v0.2.0`) | 5 级脚本优先、后台不抢鼠的桌面 GUI 与已登录 Chrome/Edge 自动化（`<150 ms` COM 内省） |
+| **[agy-github](https://github.com/antigravity-plugins/agy-github)** | GitHub 与安全护栏 (`v0.1.0`) | 零明文 `gh` OAuth 桥接 GitHub 官方远程 MCP（46+ 工具）、沙盒安全 `github_api` 与四级 `Turbo` 硬护栏 |
 
 ## 参与贡献、安全与开源协议
 
@@ -291,10 +291,10 @@ agy-cua-desktop/
 
 如果 **`agy-cua-desktop`** 提升了你的 **Computer Use** 桌面自动化体验，欢迎在 GitHub 右上角点一颗 ⭐ **Star** 支持项目持续迭代，并让更多开发者发现它！
 
-<a href="https://www.star-history.com/#Nodifferentiable/agy-cua-desktop&Date">
+<a href="https://www.star-history.com/#antigravity-plugins/agy-cua-desktop&Date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Nodifferentiable/agy-cua-desktop&type=Date&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=Nodifferentiable/agy-cua-desktop&type=Date" />
-    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=Nodifferentiable/agy-cua-desktop&type=Date" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=antigravity-plugins/agy-cua-desktop&type=Date&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=antigravity-plugins/agy-cua-desktop&type=Date" />
+    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=antigravity-plugins/agy-cua-desktop&type=Date" />
   </picture>
 </a>

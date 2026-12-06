@@ -1,8 +1,8 @@
 blank_issues_enabled: true
 contact_links:
   - name: Questions, Tips & Computer Use Showcase
-    url: https://github.com/Nodifferentiable/agy-cua-desktop/discussions
+    url: https://github.com/antigravity-plugins/agy-cua-desktop/discussions
     about: Ask usage questions, share automation workflows, or request platform setup help in GitHub Discussions.
   - name: Report a Security Vulnerability Privately
-    url: https://github.com/Nodifferentiable/agy-cua-desktop/security/advisories/new
+    url: https://github.com/antigravity-plugins/agy-cua-desktop/security/advisories/new
     about: Report guardrail bypasses or credential isolation bugs confidentially via GitHub Security Advisories.

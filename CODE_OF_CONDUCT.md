@@ -36,7 +36,7 @@ This Code of Conduct applies within all community spaces, and also applies when 
 
 ## Enforcement
 
-Instances of abusive, harassing, or otherwise unacceptable behavior may be reported privately to the project maintainer (`Nodifferentiable`) via [GitHub Private Reporting / Security Advisories](https://github.com/Nodifferentiable/agy-cua-desktop/security/advisories/new) or by opening a report in [GitHub Discussions](https://github.com/Nodifferentiable/agy-cua-desktop/discussions). All complaints will be reviewed and investigated promptly and fairly.
+Instances of abusive, harassing, or otherwise unacceptable behavior may be reported privately to the project maintainer (`Nodifferentiable`) via [GitHub Private Reporting / Security Advisories](https://github.com/antigravity-plugins/agy-cua-desktop/security/advisories/new) or by opening a report in [GitHub Discussions](https://github.com/antigravity-plugins/agy-cua-desktop/discussions). All complaints will be reviewed and investigated promptly and fairly.
 
 All project maintainers are obligated to respect the privacy and security of the reporter of any incident.
 
