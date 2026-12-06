@@ -12,7 +12,8 @@
 
 [![Version](https://img.shields.io/github/v/tag/antigravity-plugins/agy-cua-desktop?label=version&sort=semver&style=flat-square&color=38BDF8&labelColor=0F172A)](CHANGELOG.md)
 [![CI](https://img.shields.io/github/actions/workflow/status/antigravity-plugins/agy-cua-desktop/ci.yml?branch=main&label=CI&style=flat-square&logo=githubactions&logoColor=white&labelColor=0F172A)](https://github.com/antigravity-plugins/agy-cua-desktop/actions/workflows/ci.yml)
-[![GitHub Stars](https://img.shields.io/github/stars/antigravity-plugins/agy-cua-desktop?style=flat-square&color=FACC15&labelColor=0F172A)](https://github.com/antigravity-plugins/agy-cua-desktop/stargazers)
+[![GitHub Stars](https://img.shields.io/github/stars/antigravity-plugins/antigravity-plugins?style=flat-square&label=Suite%20Stars&color=FACC15&labelColor=0F172A)](https://github.com/antigravity-plugins/antigravity-plugins)
+[![30s Live Playground](https://img.shields.io/badge/Live_Playground-30s_Interactive_Demo-0052FF?style=flat-square&labelColor=0F172A)](https://antigravity-plugins.github.io/#cua-desktop)
 [![Node.js >= 20](https://img.shields.io/badge/node-%3E%3D20-22C55E?style=flat-square&logo=node.js&logoColor=white&labelColor=0F172A)](#quick-start)
 [![Runtime Dependencies: 0](https://img.shields.io/badge/runtime%20deps-0-38BDF8?style=flat-square&labelColor=0F172A)](#architecture)
 [![Platforms](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-64748B?style=flat-square&labelColor=0F172A)](#quick-start)
@@ -25,7 +26,7 @@ English · [简体中文](README.zh-CN.md) · [Why Computer Use?](#why-rethink-c
 
 <br />
 
-> **Part of [Antigravity Plugins & Skills Suite](https://github.com/antigravity-plugins/antigravity-plugins)** — One-command installer & toolkit alongside [`agy-memory-harness`](https://github.com/antigravity-plugins/agy-memory-harness), [`agy-context-monitor`](https://github.com/antigravity-plugins/agy-context-monitor), [`agy-cua-desktop`](https://github.com/antigravity-plugins/agy-cua-desktop), and [`agy-github`](https://github.com/antigravity-plugins/agy-github).
+> **Part of [Antigravity Plugins & Skills Suite](https://github.com/antigravity-plugins/antigravity-plugins)** — Try the 30-second zero-install interactive CUA speed-tier workbench at **[antigravity-plugins.github.io/#cua-desktop](https://antigravity-plugins.github.io/#cua-desktop)** and ⭐ **Star the flagship suite at [antigravity-plugins/antigravity-plugins](https://github.com/antigravity-plugins/antigravity-plugins)**, alongside [`agy-memory-harness`](https://github.com/antigravity-plugins/agy-memory-harness), [`agy-context-monitor`](https://github.com/antigravity-plugins/agy-context-monitor), [`agy-cua-desktop`](https://github.com/antigravity-plugins/agy-cua-desktop), and [`agy-github`](https://github.com/antigravity-plugins/agy-github).
 
 **`agy-cua-desktop`** brings fast, safe **Computer Use** (desktop GUI + logged-in browser automation on **Windows, macOS, and Linux**) to **Google Antigravity**, **Claude Code**, **Cursor**, **OpenAI Codex CLI**, **Windsurf**, **Cline**, and **Gemini CLI** via official **[Cua Driver](https://cua.ai/docs/cua-driver)**. Instead of hijacking your physical mouse and burning tokens on slow full-screen screenshot loops, it pairs **zero-screenshot COM introspection (`desktop_fast_context`)**, **compact 2-tier MCP curation**, **isolated subagent execution (`cua-operator`)**, and **built-in `PreToolUse` safety guardrails**—operating desktop apps in the background while you keep typing uninterrupted.
 
@@ -286,12 +287,12 @@ Explore the full first-party Antigravity plugin suite via **[Antigravity Plugins
 
 ## Star History
 
-If **`agy-cua-desktop`** powers up your **Computer Use** workflows, please give it a ⭐ **Star** on GitHub so more developers can discover it!
+If **`agy-cua-desktop`** powers up your **Computer Use** workflows, test the interactive tier demo at [antigravity-plugins.github.io/#cua-desktop](https://antigravity-plugins.github.io/#cua-desktop) and please ⭐ **Star the flagship suite hub at [`antigravity-plugins/antigravity-plugins`](https://github.com/antigravity-plugins/antigravity-plugins)** so more developers can discover the full ecosystem!
 
-<a href="https://www.star-history.com/#antigravity-plugins/agy-cua-desktop&Date">
+<a href="https://www.star-history.com/#antigravity-plugins/antigravity-plugins&Date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=antigravity-plugins/agy-cua-desktop&type=Date&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=antigravity-plugins/agy-cua-desktop&type=Date" />
-    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=antigravity-plugins/agy-cua-desktop&type=Date" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=antigravity-plugins/antigravity-plugins&type=Date&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=antigravity-plugins/antigravity-plugins&type=Date" />
+    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=antigravity-plugins/antigravity-plugins&type=Date" />
   </picture>
 </a>

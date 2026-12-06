@@ -12,7 +12,8 @@
 
 [![版本](https://img.shields.io/github/v/tag/antigravity-plugins/agy-cua-desktop?label=version&sort=semver&style=flat-square&color=38BDF8&labelColor=0F172A)](CHANGELOG.md)
 [![CI](https://img.shields.io/github/actions/workflow/status/antigravity-plugins/agy-cua-desktop/ci.yml?branch=main&label=CI&style=flat-square&logo=githubactions&logoColor=white&labelColor=0F172A)](https://github.com/antigravity-plugins/agy-cua-desktop/actions/workflows/ci.yml)
-[![GitHub Stars](https://img.shields.io/github/stars/antigravity-plugins/agy-cua-desktop?style=flat-square&color=FACC15&labelColor=0F172A)](https://github.com/antigravity-plugins/agy-cua-desktop/stargazers)
+[![GitHub Stars](https://img.shields.io/github/stars/antigravity-plugins/antigravity-plugins?style=flat-square&label=Suite%20Stars&color=FACC15&labelColor=0F172A)](https://github.com/antigravity-plugins/antigravity-plugins)
+[![30s 在线体验](https://img.shields.io/badge/Live_Playground-30s_Interactive_Demo-0052FF?style=flat-square&labelColor=0F172A)](https://antigravity-plugins.github.io/#cua-desktop)
 [![Node.js >= 20](https://img.shields.io/badge/node-%3E%3D20-22C55E?style=flat-square&logo=node.js&logoColor=white&labelColor=0F172A)](#快速开始)
 [![零运行期依赖](https://img.shields.io/badge/runtime%20deps-0-38BDF8?style=flat-square&labelColor=0F172A)](#架构原理)
 [![支持平台](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-64748B?style=flat-square&labelColor=0F172A)](#快速开始)
@@ -25,7 +26,7 @@
 
 <br />
 
-> **所属套件：[Antigravity Plugins & Skills Suite](https://github.com/antigravity-plugins/antigravity-plugins)** — 可与 [`agy-memory-harness`](https://github.com/antigravity-plugins/agy-memory-harness)、[`agy-context-monitor`](https://github.com/antigravity-plugins/agy-context-monitor)、[`agy-cua-desktop`](https://github.com/antigravity-plugins/agy-cua-desktop) 与 [`agy-github`](https://github.com/antigravity-plugins/agy-github) 通过旗舰总仓一键组合安装。
+> **所属套件：[Antigravity Plugins & Skills Suite](https://github.com/antigravity-plugins/antigravity-plugins)** — 欢迎前往 [**antigravity-plugins.github.io/#cua-desktop**](https://antigravity-plugins.github.io/#cua-desktop) 进行 30 秒免安装在线体验，并在总仓 **[antigravity-plugins/antigravity-plugins](https://github.com/antigravity-plugins/antigravity-plugins)** 点亮 ⭐ **Star**；可与 [`agy-memory-harness`](https://github.com/antigravity-plugins/agy-memory-harness)、[`agy-context-monitor`](https://github.com/antigravity-plugins/agy-context-monitor)、[`agy-cua-desktop`](https://github.com/antigravity-plugins/agy-cua-desktop) 与 [`agy-github`](https://github.com/antigravity-plugins/agy-github) 通过总仓一键组合安装。
 
 **`agy-cua-desktop`** 同时是开箱即用的 **通用 Computer Use MCP Server**（无缝接入 **Claude Code、Cursor、OpenAI Codex CLI、Windsurf、Cline、Gemini CLI** 等任意 MCP 客户端）与 **Google Antigravity**（Desktop 2.0、CLI `agy` 与 IDE）深度增强插件，底层由官方 **[Cua Driver](https://cua.ai/docs/cua-driver)** 驱动。相比“全屏截图 → 模型看图 → 抢鼠标移动点击”的传统 Computer Use 慢循环，它通过**毫秒级零截图 COM 内省（`desktop_fast_context`）**、**后台无头脚本执行**、**`cua-operator` 子代理多模态隔离**以及 **双层 `PreToolUse` 安全风控**，让你在正常打字编程的同时让 AI 在后台安全接管桌面软件与已登录浏览器。
 
@@ -289,12 +290,12 @@ agy-cua-desktop/
 
 ## 支持项目与 Star 趋势
 
-如果 **`agy-cua-desktop`** 提升了你的 **Computer Use** 桌面自动化体验，欢迎在 GitHub 右上角点一颗 ⭐ **Star** 支持项目持续迭代，并让更多开发者发现它！
+如果 **`agy-cua-desktop`** 提升了你的 **Computer Use** 桌面自动化体验，欢迎在 [antigravity-plugins.github.io/#cua-desktop](https://antigravity-plugins.github.io/#cua-desktop) 体验 5 级速度调度并在旗舰总仓 **[`antigravity-plugins/antigravity-plugins`](https://github.com/antigravity-plugins/antigravity-plugins)** 右上角点一颗 ⭐ **Star** 支持全套件持续迭代！
 
-<a href="https://www.star-history.com/#antigravity-plugins/agy-cua-desktop&Date">
+<a href="https://www.star-history.com/#antigravity-plugins/antigravity-plugins&Date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=antigravity-plugins/agy-cua-desktop&type=Date&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=antigravity-plugins/agy-cua-desktop&type=Date" />
-    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=antigravity-plugins/agy-cua-desktop&type=Date" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=antigravity-plugins/antigravity-plugins&type=Date&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=antigravity-plugins/antigravity-plugins&type=Date" />
+    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=antigravity-plugins/antigravity-plugins&type=Date" />
   </picture>
 </a>
